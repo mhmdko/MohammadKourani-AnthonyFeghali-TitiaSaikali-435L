@@ -1,0 +1,20 @@
+Timer unit: 1e-07 s
+
+Total time: 4.89074 s
+File: [workspace]/repo\app\services\incidents\routes.py
+Function: get_all_incidents at line 139
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   139                                           @bp.get("")
+   140                                           @roles_required(ADMIN, AUDITOR)
+   141                                           def get_all_incidents():
+   142                                               """
+   143                                               Author: Titia Saikali
+   144                                               List every incident with its current status and assigned analyst, newest first.
+   145                                               Who can call it: Security Administrator, Auditor.
+   146                                               """
+   147        20   39761428.0 1.99e+06     81.3      incidents = Incident.query.options(selectinload(Incident.notes)).order_by(Incident.created_date.desc(), Incident.incident_id.desc()).all()
+   148        40     767850.0  19196.2      1.6      return success(f"{len(incidents)} incident(s) found", {
+   149        20    8378139.0 418907.0     17.1          "count": len(incidents), "incidents": [incident.to_dict() for incident in incidents],
+   150                                               })

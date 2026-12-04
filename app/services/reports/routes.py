@@ -231,33 +231,49 @@ def activity_report():
     filtered_logs = query.subquery()
     action_column = filtered_logs.c.action
 
-    def count_action(action_name):
-        return db.session.query(func.count()).select_from(filtered_logs).filter(action_column == action_name).scalar()
+    action_counts = dict(db.session.query(action_column, func.count()).group_by(action_column).all())
+    severities = dict(db.session.query(filtered_logs.c.severity, func.count())
+                      .group_by(filtered_logs.c.severity).all())
 
-    top_actions = (
-        db.session.query(action_column, func.count().label("total"))
-        .group_by(action_column).order_by(func.count().desc(), action_column).limit(5).all()
-    )
+    top_actions = sorted(action_counts.items(), key=lambda item: (-item[1], item[0]))[:5]
     top_users = (
         db.session.query(User.username, func.count().label("total"))
         .select_from(filtered_logs).join(User, User.user_id == filtered_logs.c.user_id)
         .group_by(User.username).order_by(func.count().desc(), User.username).limit(5).all()
     )
-    successful_logins = count_action("LOGIN_SUCCESS")
-    failed_logins = count_action("LOGIN_FAILED")
+    successful_logins = action_counts.get("LOGIN_SUCCESS", 0)
+    failed_logins = action_counts.get("LOGIN_FAILED", 0)
 
     return _report("activity", {
         "period": period,
-        "total_activities": db.session.query(func.count()).select_from(filtered_logs).scalar(),
+        "total_activities": sum(action_counts.values()),
         "login_attempts": successful_logins + failed_logins,
         "successful_logins": successful_logins,
         "failed_logins": failed_logins,
-        "unauthorized_access_attempts": count_action("UNAUTHORIZED_ACCESS"),
-        "by_severity": {
-            severity: db.session.query(func.count()).select_from(filtered_logs)
-            .filter(filtered_logs.c.severity == severity).scalar()
-            for severity in LOG_SEVERITIES
-        },
+        "unauthorized_access_attempts": action_counts.get("UNAUTHORIZED_ACCESS", 0),
+        "by_severity": {severity: severities.get(severity, 0) for severity in LOG_SEVERITIES},
         "most_performed_actions": [{"action": action, "count": total} for action, total in top_actions],
         "most_active_users": [{"username": username, "count": total} for username, total in top_users],
+    })
+
+
+@bp.get("/analytics/incident-trends")
+@roles_required(ADMIN, AUDITOR)
+def incident_trends():
+    """Daily incident counts and mean time to resolution in a rolling UTC window."""
+    days = request.args.get("days", "30")
+    if not days.isascii() or not days.isdigit() or len(days) > 3 or not 1 <= int(days) <= 365:
+        raise ApiError("'days' must be a whole number from 1 to 365", 400)
+    now = utc_now()
+    start = now - timedelta(days=int(days))
+    day = func.date(Incident.created_date)
+    hours = (func.julianday(Incident.resolution_date) - func.julianday(Incident.created_date)) * 24
+    rows = (db.session.query(day, Incident.severity, func.count(), func.avg(hours))
+            .filter(Incident.created_date.between(start, now))
+            .group_by(day, Incident.severity).order_by(day, Incident.severity).all())
+    return success("Incident trends generated", {
+        "from_utc": to_text(start), "through_utc": to_text(now),
+        "groups": [{"date": date, "severity": severity, "count": total,
+                    "mean_resolution_hours": round(mean, 2) if mean is not None else None}
+                   for date, severity, total, mean in rows],
     })

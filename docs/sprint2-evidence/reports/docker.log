@@ -1,0 +1,23 @@
+$ docker image inspect eece435l-reports:local --format {{.Id}}
+sha256:732c6a828817b2dcbbf30a83a771fac4fb438ab649c53a9118fd08ff7f0cf871
+$ docker compose --project-name eece435l-sprint2-demo port reports 8008
+127.0.0.1:5108
+$ docker compose --project-name eece435l-sprint2-demo stop reports
+ Container eece435l-sprint2-demo-reports-1  Stopping
+ Container eece435l-sprint2-demo-reports-1  Stopped
+$ docker compose --project-name eece435l-sprint2-demo ps -a --format "{{.Service}} {{.State}} {{.Status}}" reports
+reports exited Exited (0) 1 second ago
+$ docker compose --project-name eece435l-sprint2-demo start reports
+ Container eece435l-sprint2-demo-database-1  Starting
+ Container eece435l-sprint2-demo-database-1  Started
+ Container eece435l-sprint2-demo-database-1  Waiting
+ Container eece435l-sprint2-demo-database-1  Exited
+ Container eece435l-sprint2-demo-reports-1  Starting
+ Container eece435l-sprint2-demo-reports-1  Started
+$ docker compose --project-name eece435l-sprint2-demo ps --format "{{.Service}} {{.State}} {{.Status}}" reports
+reports running Up Less than a second (health: starting)
+GET http://127.0.0.1:5108/readyz -> 200
+{"status": "success", "message": "Database dependency is ready", "data": {"service": "reports"}}
+$ docker compose --project-name eece435l-sprint2-demo logs --no-color --tail 2 reports
+reports-1  | 172.25.0.1 - - [04/Dec/2026:11:18:11 +0000] "GET /readyz HTTP/1.1" 200 91 "-" "Python-urllib/3.14"
+reports-1  | 172.25.0.1 - - [04/Dec/2026:11:18:11 +0000] "GET /readyz HTTP/1.1" 200 91 "-" "Python-urllib/3.14"

@@ -1,0 +1,36 @@
+         368541 function calls (360261 primitive calls) in 1.164 seconds
+
+   Ordered by: cumulative time
+   List reduced from 804 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       20    0.000    0.000    1.167    0.058 profile_service.py:108(request_once)
+       20    0.001    0.000    1.167    0.058 testing.py:204(open)
+       20    0.000    0.000    1.152    0.058 test.py:1062(open)
+       20    0.001    0.000    1.150    0.058 test.py:984(run_wsgi_app)
+       20    0.001    0.000    1.137    0.057 test.py:1230(run_wsgi_app)
+       20    0.000    0.000    1.134    0.057 app.py:1529(__call__)
+       20    0.001    0.000    1.134    0.057 app.py:1479(wsgi_app)
+       20    0.000    0.000    1.103    0.055 app.py:904(full_dispatch_request)
+       20    0.000    0.000    1.098    0.055 app.py:879(dispatch_request)
+       20    0.017    0.001    1.097    0.055 auth.py:121(wrapper)
+       20    0.003    0.000    0.967    0.048 routes.py:131(get_all_playbooks)
+       20    0.001    0.000    0.888    0.044 query.py:2689(all)
+       20    0.000    0.000    0.848    0.042 result.py:1818(all)
+       20    0.001    0.000    0.848    0.042 result.py:582(_allrows)
+   120/80    0.024    0.000    0.846    0.011 loading.py:210(chunks)
+       20    0.000    0.000    0.845    0.042 result.py:1732(_fetchall_impl)
+       20    0.001    0.000    0.845    0.042 result.py:2335(_fetchall_impl)
+       20    0.002    0.000    0.804    0.040 loading.py:1565(invoke)
+       20    0.003    0.000    0.801    0.040 strategies.py:3165(_load_for_path)
+       20    0.030    0.002    0.780    0.039 strategies.py:3387(_load_via_parent)
+     6740    0.036    0.000    0.482    0.000 result.py:550(iterrows)
+14580/7300    0.084    0.000    0.256    0.000 loading.py:1070(_instance)
+       60    0.084    0.001    0.165    0.003 result.py:576(_raw_all_rows)
+       60    0.000    0.000    0.151    0.003 session.py:2313(execute)
+       60    0.002    0.000    0.151    0.003 session.py:2141(_execute_internal)
+     6740    0.016    0.000    0.142    0.000 {method 'extend' of 'list' objects}
+       60    0.001    0.000    0.128    0.002 context.py:331(orm_execute_statement)
+    13440    0.025    0.000    0.126    0.000 strategies.py:3411(<genexpr>)
+    20120    0.031    0.000    0.104    0.000 row.py:235(__eq__)
+       60    0.001    0.000    0.100    0.002 base.py:1420(execute)

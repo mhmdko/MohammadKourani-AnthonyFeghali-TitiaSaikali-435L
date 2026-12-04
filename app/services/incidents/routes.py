@@ -19,6 +19,8 @@ How it works with other services:
 Author: Titia Saikali
 """
 from flask import Blueprint, g
+from sqlalchemy import text
+from sqlalchemy.orm import selectinload
 
 from app.common.auth import ADMIN, ANALYST, AUDITOR, EMPLOYEE, reject_forbidden, roles_required
 from app.common.errors import ApiError, success
@@ -142,7 +144,7 @@ def get_all_incidents():
     List every incident with its current status and assigned analyst, newest first.
     Who can call it: Security Administrator, Auditor.
     """
-    incidents = Incident.query.order_by(Incident.created_date.desc(), Incident.incident_id.desc()).all()
+    incidents = Incident.query.options(selectinload(Incident.notes)).order_by(Incident.created_date.desc(), Incident.incident_id.desc()).all()
     return success(f"{len(incidents)} incident(s) found", {
         "count": len(incidents), "incidents": [incident.to_dict() for incident in incidents],
     })
@@ -320,3 +322,41 @@ def add_investigation_note(incident_id):
     return success("Investigation note added successfully", {
         "note": note.to_dict(), "incident_id": incident.incident_id, "notes_count": len(incident.notes),
     }, 201)
+
+
+@bp.get("/saved")
+@roles_required(ADMIN, ANALYST)
+def saved_investigations():
+    """Return bookmarks owned by the caller, with current incident access enforced."""
+    actor = g.current_user
+    query = """
+        SELECT i.incident_id, i.title, i.status FROM saved_investigations s
+        JOIN incidents i ON i.incident_id = s.incident_id WHERE s.user_id = :owner
+    """
+    if actor.role == ANALYST:
+        query += " AND i.assigned_analyst_id = :owner"
+    entries = db.session.execute(text(query + " ORDER BY i.incident_id"), {"owner": actor.user_id}).mappings()
+    return success("Saved investigations retrieved", {"items": [dict(entry) for entry in entries]})
+
+
+@bp.put("/saved/<int:incident_id>")
+@roles_required(ADMIN, ANALYST)
+def save_investigation(incident_id):
+    actor = g.current_user
+    _require_assigned_analyst(actor, _get_incident_or_404(incident_id), "save")
+    db.session.execute(text("""
+        INSERT INTO saved_investigations(user_id, incident_id) VALUES (:owner, :incident)
+        ON CONFLICT(user_id, incident_id) DO NOTHING
+    """), {"owner": actor.user_id, "incident": incident_id})
+    db.session.commit()
+    return success("Investigation saved", {"incident_id": incident_id})
+
+
+@bp.delete("/saved/<int:incident_id>")
+@roles_required(ADMIN, ANALYST)
+def remove_saved_investigation(incident_id):
+    db.session.execute(text("""
+        DELETE FROM saved_investigations WHERE user_id = :owner AND incident_id = :incident
+    """), {"owner": g.current_user.user_id, "incident": incident_id})
+    db.session.commit()
+    return success("Investigation removed from saved list")

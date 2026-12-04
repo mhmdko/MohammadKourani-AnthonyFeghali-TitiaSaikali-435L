@@ -1,0 +1,25 @@
+Filename: [workspace]/repo\app\services\playbooks\routes.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   131   68.172 MiB   68.031 MiB           3   @bp.get("/playbooks")
+   132                                         @roles_required(ADMIN, ANALYST, AUDITOR)
+   133                                         def get_all_playbooks():
+   134                                             """
+   135                                             Author: Titia Saikali
+   136                                             List every playbook with its category, severity, and progress (completed / total actions).
+   137                                             Who can call it: Security Administrator, Security Analyst, Auditor.
+   138                                             Optional query parameters: category, severity
+   139                                             """
+   140   68.172 MiB    0.000 MiB           3       query = Playbook.query
+   141   68.172 MiB    0.000 MiB           3       category = request.args.get("category", "").strip()
+   142   68.172 MiB    0.000 MiB           3       severity = request.args.get("severity", "").strip()
+   143   68.172 MiB    0.000 MiB           3       if category:
+   144                                                 query = query.filter(Playbook.incident_category == require_choice(category, "category", INCIDENT_CATEGORIES))
+   145   68.172 MiB    0.000 MiB           3       if severity:
+   146                                                 query = query.filter(Playbook.severity == require_choice(severity, "severity", PLAYBOOK_SEVERITIES))
+   147
+   148   68.184 MiB    0.152 MiB           3       playbooks = query.options(selectinload(Playbook.actions)).order_by(Playbook.incident_category, Playbook.playbook_id).all()
+   149   68.184 MiB    0.000 MiB           6       return success(f"{len(playbooks)} playbook(s) found", {
+   150   68.184 MiB    0.000 MiB          87           "count": len(playbooks), "playbooks": [playbook.to_dict() for playbook in playbooks],
+   151                                             })

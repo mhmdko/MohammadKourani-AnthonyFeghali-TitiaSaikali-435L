@@ -1,0 +1,16 @@
+Filename: [workspace]/repo\app\services\incidents\routes.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   139   68.750 MiB   68.730 MiB           3   @bp.get("")
+   140                                         @roles_required(ADMIN, AUDITOR)
+   141                                         def get_all_incidents():
+   142                                             """
+   143                                             Author: Titia Saikali
+   144                                             List every incident with its current status and assigned analyst, newest first.
+   145                                             Who can call it: Security Administrator, Auditor.
+   146                                             """
+   147   68.754 MiB    0.023 MiB           3       incidents = Incident.query.options(selectinload(Incident.notes)).order_by(Incident.created_date.desc(), Incident.incident_id.desc()).all()
+   148   68.754 MiB    0.000 MiB           6       return success(f"{len(incidents)} incident(s) found", {
+   149   68.754 MiB    0.000 MiB         744           "count": len(incidents), "incidents": [incident.to_dict() for incident in incidents],
+   150                                             })

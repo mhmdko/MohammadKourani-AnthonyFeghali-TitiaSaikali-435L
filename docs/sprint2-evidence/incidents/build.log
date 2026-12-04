@@ -1,0 +1,62 @@
+$ cd app/services/incidents
+$ make clean build package
+python -c "from pathlib import Path; from shutil import rmtree; p = Path('target'); rmtree(p) if p.is_dir() else None"
+pyb --no-venvs compile_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:15:33
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-incidents version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\incidents
+[INFO]  Going to execute task compile_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled models.py
+[INFO]  Compiled routes.py
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-incidents
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\incidents
+        Environments:
+               Tasks: compile_service [36 ms]
+Build finished at 2026-12-04 13:15:34
+Build took 0 seconds (723 ms)
+pyb --no-venvs package_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:15:35
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-incidents version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\incidents
+[INFO]  Going to execute task package_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled models.py
+[INFO]  Compiled routes.py
+[INFO]  Packaged [workspace]/repo\app\services\incidents\target\eece435l-incidents-2.0.0.zip
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-incidents
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\incidents
+        Environments:
+               Tasks: compile_service [30 ms] package_service [15 ms]
+Build finished at 2026-12-04 13:15:36
+Build took 0 seconds (950 ms)
+
+$ inspect target/eece435l-incidents-2.0.0.zip
+app/services/incidents/__init__.py
+app/services/incidents/models.py
+app/services/incidents/routes.py
+README.md
+Makefile
+Dockerfile

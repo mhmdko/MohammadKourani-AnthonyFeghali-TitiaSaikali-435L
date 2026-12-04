@@ -1,0 +1,59 @@
+$ cd app/services/reports
+$ make clean build package
+python -c "from pathlib import Path; from shutil import rmtree; p = Path('target'); rmtree(p) if p.is_dir() else None"
+pyb --no-venvs compile_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:15:53
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-reports version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\reports
+[INFO]  Going to execute task compile_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled routes.py
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-reports
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\reports
+        Environments:
+               Tasks: compile_service [30 ms]
+Build finished at 2026-12-04 13:15:54
+Build took 0 seconds (960 ms)
+pyb --no-venvs package_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:15:55
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-reports version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\reports
+[INFO]  Going to execute task package_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled routes.py
+[INFO]  Packaged [workspace]/repo\app\services\reports\target\eece435l-reports-2.0.0.zip
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-reports
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\reports
+        Environments:
+               Tasks: compile_service [23 ms] package_service [14 ms]
+Build finished at 2026-12-04 13:15:56
+Build took 0 seconds (997 ms)
+
+$ inspect target/eece435l-reports-2.0.0.zip
+app/services/reports/__init__.py
+app/services/reports/routes.py
+README.md
+Makefile
+Dockerfile

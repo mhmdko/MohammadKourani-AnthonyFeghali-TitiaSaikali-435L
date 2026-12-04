@@ -1,0 +1,25 @@
+Filename: [workspace]/baseline\app\services\playbooks\routes.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   128   67.566 MiB   67.566 MiB           3   @bp.get("/playbooks")
+   129                                         @roles_required(ADMIN, ANALYST, AUDITOR)
+   130                                         def get_all_playbooks():
+   131                                             """
+   132                                             Author: Titia Saikali
+   133                                             List every playbook with its category, severity, and progress (completed / total actions).
+   134                                             Who can call it: Security Administrator, Security Analyst, Auditor.
+   135                                             Optional query parameters: category, severity
+   136                                             """
+   137   67.566 MiB    0.000 MiB           3       query = Playbook.query
+   138   67.566 MiB    0.000 MiB           3       category = request.args.get("category", "").strip()
+   139   67.566 MiB    0.000 MiB           3       severity = request.args.get("severity", "").strip()
+   140   67.566 MiB    0.000 MiB           3       if category:
+   141                                                 query = query.filter(Playbook.incident_category == require_choice(category, "category", INCIDENT_CATEGORIES))
+   142   67.566 MiB    0.000 MiB           3       if severity:
+   143                                                 query = query.filter(Playbook.severity == require_choice(severity, "severity", PLAYBOOK_SEVERITIES))
+   144
+   145   67.566 MiB    0.000 MiB           3       playbooks = query.order_by(Playbook.incident_category, Playbook.playbook_id).all()
+   146   67.566 MiB    0.000 MiB           6       return success(f"{len(playbooks)} playbook(s) found", {
+   147   67.566 MiB    0.000 MiB          87           "count": len(playbooks), "playbooks": [playbook.to_dict() for playbook in playbooks],
+   148                                             })

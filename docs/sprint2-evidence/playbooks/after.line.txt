@@ -1,0 +1,29 @@
+Timer unit: 1e-07 s
+
+Total time: 1.91762 s
+File: [workspace]/repo\app\services\playbooks\routes.py
+Function: get_all_playbooks at line 131
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   131                                           @bp.get("/playbooks")
+   132                                           @roles_required(ADMIN, ANALYST, AUDITOR)
+   133                                           def get_all_playbooks():
+   134                                               """
+   135                                               Author: Titia Saikali
+   136                                               List every playbook with its category, severity, and progress (completed / total actions).
+   137                                               Who can call it: Security Administrator, Security Analyst, Auditor.
+   138                                               Optional query parameters: category, severity
+   139                                               """
+   140        20      68145.0   3407.2      0.4      query = Playbook.query
+   141        20      47292.0   2364.6      0.2      category = request.args.get("category", "").strip()
+   142        20       8951.0    447.6      0.0      severity = request.args.get("severity", "").strip()
+   143        20        237.0     11.8      0.0      if category:
+   144                                                   query = query.filter(Playbook.incident_category == require_choice(category, "category", INCIDENT_CATEGORIES))
+   145        20        350.0     17.5      0.0      if severity:
+   146                                                   query = query.filter(Playbook.severity == require_choice(severity, "severity", PLAYBOOK_SEVERITIES))
+   147
+   148        20   17829689.0 891484.4     93.0      playbooks = query.options(selectinload(Playbook.actions)).order_by(Playbook.incident_category, Playbook.playbook_id).all()
+   149        40     124828.0   3120.7      0.7      return success(f"{len(playbooks)} playbook(s) found", {
+   150        20    1096711.0  54835.6      5.7          "count": len(playbooks), "playbooks": [playbook.to_dict() for playbook in playbooks],
+   151                                               })

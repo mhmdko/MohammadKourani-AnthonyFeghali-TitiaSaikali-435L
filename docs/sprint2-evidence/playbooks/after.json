@@ -1,0 +1,20 @@
+{
+  "service": "playbooks",
+  "python": "3.12.1",
+  "sqlite": "3.43.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "method": "GET",
+  "path": "/playbooks",
+  "expected": 200,
+  "requests_per_batch": 20,
+  "median_ms": 31.1748,
+  "sample_ms": [
+    34.8624,
+    31.1748,
+    32.1263,
+    26.5649,
+    28.2217
+  ],
+  "sql_per_request": 3.0,
+  "cpu_total_seconds": 1.167623
+}

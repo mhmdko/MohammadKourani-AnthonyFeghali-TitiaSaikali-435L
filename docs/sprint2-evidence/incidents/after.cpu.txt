@@ -1,0 +1,36 @@
+         677361 function calls (655721 primitive calls) in 2.104 seconds
+
+   Ordered by: cumulative time
+   List reduced from 809 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       20    0.000    0.000    2.107    0.105 profile_service.py:108(request_once)
+       20    0.001    0.000    2.107    0.105 testing.py:204(open)
+       20    0.000    0.000    2.090    0.104 test.py:1062(open)
+       20    0.001    0.000    2.088    0.104 test.py:984(run_wsgi_app)
+       20    0.001    0.000    2.076    0.104 test.py:1230(run_wsgi_app)
+       20    0.000    0.000    2.073    0.104 app.py:1529(__call__)
+       20    0.001    0.000    2.073    0.104 app.py:1479(wsgi_app)
+       20    0.000    0.000    2.042    0.102 app.py:904(full_dispatch_request)
+       20    0.000    0.000    2.037    0.102 app.py:879(dispatch_request)
+       20    0.022    0.001    2.036    0.102 auth.py:121(wrapper)
+       20    0.010    0.001    1.897    0.095 routes.py:139(get_all_incidents)
+       20    0.001    0.000    1.471    0.074 query.py:2689(all)
+       20    0.000    0.000    1.417    0.071 result.py:1818(all)
+       20    0.007    0.000    1.417    0.071 result.py:582(_allrows)
+       20    0.000    0.000    1.405    0.070 result.py:1732(_fetchall_impl)
+       20    0.004    0.000    1.405    0.070 result.py:2335(_fetchall_impl)
+   120/80    0.029    0.000    1.402    0.018 loading.py:210(chunks)
+       20    0.008    0.000    0.894    0.045 loading.py:1565(invoke)
+       20    0.009    0.000    0.883    0.044 strategies.py:3165(_load_for_path)
+       20    0.039    0.002    0.848    0.042 strategies.py:3387(_load_via_parent)
+29680/9840    0.166    0.000    0.537    0.000 loading.py:1070(_instance)
+     4900    0.025    0.000    0.375    0.000 result.py:550(iterrows)
+     4940    0.076    0.000    0.355    0.000 models.py:81(to_dict)
+10200/9840    0.081    0.000    0.317    0.000 loading.py:1348(_populate_full)
+       60    0.074    0.001    0.263    0.004 result.py:576(_raw_all_rows)
+19840/19700    0.032    0.000    0.238    0.000 strategies.py:2929(load_scalar_from_joined_new_row)
+     4940    0.030    0.000    0.219    0.000 attributes.py:2022(set_committed_value)
+       60    0.000    0.000    0.189    0.003 cursor.py:2260(_fetchall_impl)
+       60    0.001    0.000    0.189    0.003 cursor.py:1195(fetchall)
+       60    0.187    0.003    0.187    0.003 {method 'fetchall' of 'sqlite3.Cursor' objects}

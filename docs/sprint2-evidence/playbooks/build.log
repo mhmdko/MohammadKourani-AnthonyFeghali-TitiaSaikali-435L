@@ -1,0 +1,62 @@
+$ cd app/services/playbooks
+$ make clean build package
+python -c "from pathlib import Path; from shutil import rmtree; p = Path('target'); rmtree(p) if p.is_dir() else None"
+pyb --no-venvs compile_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:16:14
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-playbooks version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\playbooks
+[INFO]  Going to execute task compile_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled models.py
+[INFO]  Compiled routes.py
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-playbooks
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\playbooks
+        Environments:
+               Tasks: compile_service [34 ms]
+Build finished at 2026-12-04 13:16:15
+Build took 0 seconds (828 ms)
+pyb --no-venvs package_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:16:16
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-playbooks version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\playbooks
+[INFO]  Going to execute task package_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled models.py
+[INFO]  Compiled routes.py
+[INFO]  Packaged [workspace]/repo\app\services\playbooks\target\eece435l-playbooks-2.0.0.zip
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-playbooks
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\playbooks
+        Environments:
+               Tasks: compile_service [33 ms] package_service [11 ms]
+Build finished at 2026-12-04 13:16:17
+Build took 0 seconds (699 ms)
+
+$ inspect target/eece435l-playbooks-2.0.0.zip
+app/services/playbooks/__init__.py
+app/services/playbooks/models.py
+app/services/playbooks/routes.py
+README.md
+Makefile
+Dockerfile

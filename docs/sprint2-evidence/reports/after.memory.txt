@@ -1,0 +1,50 @@
+Filename: [workspace]/repo\app\services\reports\routes.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   212   69.777 MiB   69.777 MiB           3   @bp.get("/activity")
+   213                                         @roles_required(ADMIN, AUDITOR)
+   214                                         def activity_report():
+   215                                             """
+   216                                             Author: Titia Saikali
+   217                                             Security activity statistics, calculated from the audit logs.
+   218                                             Who can call it: Security Administrator, Auditor.
+   219                                             Optional query parameter: days (1 to 365) to only count the last N days, e.g. ?days=7
+   220                                             """
+   221   69.777 MiB    0.000 MiB           3       days_text = request.args.get("days", "").strip()
+   222   69.777 MiB    0.000 MiB           3       query = Log.query
+   223   69.777 MiB    0.000 MiB           3       period = "all time"
+   224   69.777 MiB    0.000 MiB           3       if days_text:
+   225                                                 if not days_text.isdigit() or not 1 <= int(days_text) <= 365:
+   226                                                     raise ApiError("'days' must be a whole number from 1 to 365", 400)
+   227                                                 since = utc_now() - timedelta(days=int(days_text))
+   228                                                 query = query.filter(Log.timestamp >= since)
+   229                                                 period = f"last {int(days_text)} day(s)"
+   230
+   231   69.777 MiB    0.000 MiB           3       filtered_logs = query.subquery()
+   232   69.777 MiB    0.000 MiB           3       action_column = filtered_logs.c.action
+   233
+   234   69.777 MiB    0.000 MiB           3       action_counts = dict(db.session.query(action_column, func.count()).group_by(action_column).all())
+   235   69.777 MiB    0.000 MiB           6       severities = dict(db.session.query(filtered_logs.c.severity, func.count())
+   236   69.777 MiB    0.000 MiB           3                         .group_by(filtered_logs.c.severity).all())
+   237
+   238   69.777 MiB    0.000 MiB          45       top_actions = sorted(action_counts.items(), key=lambda item: (-item[1], item[0]))[:5]
+   239   69.777 MiB    0.000 MiB           3       top_users = (
+   240   69.777 MiB    0.000 MiB           3           db.session.query(User.username, func.count().label("total"))
+   241   69.777 MiB    0.000 MiB           3           .select_from(filtered_logs).join(User, User.user_id == filtered_logs.c.user_id)
+   242   69.777 MiB    0.000 MiB           3           .group_by(User.username).order_by(func.count().desc(), User.username).limit(5).all()
+   243                                             )
+   244   69.777 MiB    0.000 MiB           3       successful_logins = action_counts.get("LOGIN_SUCCESS", 0)
+   245   69.777 MiB    0.000 MiB           3       failed_logins = action_counts.get("LOGIN_FAILED", 0)
+   246
+   247   69.777 MiB    0.000 MiB           6       return _report("activity", {
+   248   69.777 MiB    0.000 MiB           3           "period": period,
+   249   69.777 MiB    0.000 MiB           3           "total_activities": sum(action_counts.values()),
+   250   69.777 MiB    0.000 MiB           3           "login_attempts": successful_logins + failed_logins,
+   251   69.777 MiB    0.000 MiB           3           "successful_logins": successful_logins,
+   252   69.777 MiB    0.000 MiB           3           "failed_logins": failed_logins,
+   253   69.777 MiB    0.000 MiB           3           "unauthorized_access_attempts": action_counts.get("UNAUTHORIZED_ACCESS", 0),
+   254   69.777 MiB    0.000 MiB          15           "by_severity": {severity: severities.get(severity, 0) for severity in LOG_SEVERITIES},
+   255   69.777 MiB    0.000 MiB          18           "most_performed_actions": [{"action": action, "count": total} for action, total in top_actions],
+   256   69.777 MiB    0.000 MiB          12           "most_active_users": [{"username": username, "count": total} for username, total in top_users],
+   257                                             })

@@ -1,0 +1,54 @@
+Timer unit: 1e-07 s
+
+Total time: 1.16663 s
+File: [workspace]/repo\app\services\reports\routes.py
+Function: activity_report at line 212
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   212                                           @bp.get("/activity")
+   213                                           @roles_required(ADMIN, AUDITOR)
+   214                                           def activity_report():
+   215                                               """
+   216                                               Author: Titia Saikali
+   217                                               Security activity statistics, calculated from the audit logs.
+   218                                               Who can call it: Security Administrator, Auditor.
+   219                                               Optional query parameter: days (1 to 365) to only count the last N days, e.g. ?days=7
+   220                                               """
+   221        20      39443.0   1972.2      0.3      days_text = request.args.get("days", "").strip()
+   222        20      58655.0   2932.8      0.5      query = Log.query
+   223        20        287.0     14.3      0.0      period = "all time"
+   224        20        259.0     12.9      0.0      if days_text:
+   225                                                   if not days_text.isdigit() or not 1 <= int(days_text) <= 365:
+   226                                                       raise ApiError("'days' must be a whole number from 1 to 365", 400)
+   227                                                   since = utc_now() - timedelta(days=int(days_text))
+   228                                                   query = query.filter(Log.timestamp >= since)
+   229                                                   period = f"last {int(days_text)} day(s)"
+   230
+   231        20     118316.0   5915.8      1.0      filtered_logs = query.subquery()
+   232        20     996789.0  49839.4      8.5      action_column = filtered_logs.c.action
+   233
+   234        20    1922007.0  96100.4     16.5      action_counts = dict(db.session.query(action_column, func.count()).group_by(action_column).all())
+   235        40     123703.0   3092.6      1.1      severities = dict(db.session.query(filtered_logs.c.severity, func.count())
+   236        20    1137032.0  56851.6      9.7                        .group_by(filtered_logs.c.severity).all())
+   237
+   238        20      15672.0    783.6      0.1      top_actions = sorted(action_counts.items(), key=lambda item: (-item[1], item[0]))[:5]
+   239        20        286.0     14.3      0.0      top_users = (
+   240        20     149789.0   7489.4      1.3          db.session.query(User.username, func.count().label("total"))
+   241        20     145734.0   7286.7      1.2          .select_from(filtered_logs).join(User, User.user_id == filtered_logs.c.user_id)
+   242        20    2740782.0 137039.1     23.5          .group_by(User.username).order_by(func.count().desc(), User.username).limit(5).all()
+   243                                               )
+   244        20       4796.0    239.8      0.0      successful_logins = action_counts.get("LOGIN_SUCCESS", 0)
+   245        20        287.0     14.3      0.0      failed_logins = action_counts.get("LOGIN_FAILED", 0)
+   246
+   247        40    4206812.0 105170.3     36.1      return _report("activity", {
+   248        20        191.0      9.6      0.0          "period": period,
+   249        20        894.0     44.7      0.0          "total_activities": sum(action_counts.values()),
+   250        20        266.0     13.3      0.0          "login_attempts": successful_logins + failed_logins,
+   251        20        147.0      7.3      0.0          "successful_logins": successful_logins,
+   252        20        196.0      9.8      0.0          "failed_logins": failed_logins,
+   253        20        319.0     15.9      0.0          "unauthorized_access_attempts": action_counts.get("UNAUTHORIZED_ACCESS", 0),
+   254        20       1270.0     63.5      0.0          "by_severity": {severity: severities.get(severity, 0) for severity in LOG_SEVERITIES},
+   255        20       1310.0     65.5      0.0          "most_performed_actions": [{"action": action, "count": total} for action, total in top_actions],
+   256        20       1105.0     55.2      0.0          "most_active_users": [{"username": username, "count": total} for username, total in top_users],
+   257                                               })

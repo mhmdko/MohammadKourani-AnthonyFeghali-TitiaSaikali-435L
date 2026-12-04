@@ -1,0 +1,23 @@
+$ docker image inspect eece435l-playbooks:local --format {{.Id}}
+sha256:77eac5e8cccdccf8f617562f2f80e5e03fdb85731d096d4274bda3389bd676b7
+$ docker compose --project-name eece435l-sprint2-demo port playbooks 8009
+127.0.0.1:5109
+$ docker compose --project-name eece435l-sprint2-demo stop playbooks
+ Container eece435l-sprint2-demo-playbooks-1  Stopping
+ Container eece435l-sprint2-demo-playbooks-1  Stopped
+$ docker compose --project-name eece435l-sprint2-demo ps -a --format "{{.Service}} {{.State}} {{.Status}}" playbooks
+playbooks exited Exited (0) Less than a second ago
+$ docker compose --project-name eece435l-sprint2-demo start playbooks
+ Container eece435l-sprint2-demo-database-1  Starting
+ Container eece435l-sprint2-demo-database-1  Started
+ Container eece435l-sprint2-demo-database-1  Waiting
+ Container eece435l-sprint2-demo-database-1  Exited
+ Container eece435l-sprint2-demo-playbooks-1  Starting
+ Container eece435l-sprint2-demo-playbooks-1  Started
+$ docker compose --project-name eece435l-sprint2-demo ps --format "{{.Service}} {{.State}} {{.Status}}" playbooks
+playbooks running Up 2 seconds (health: starting)
+GET http://127.0.0.1:5109/readyz -> 200
+{"status": "success", "message": "Database dependency is ready", "data": {"service": "playbooks"}}
+$ docker compose --project-name eece435l-sprint2-demo logs --no-color --tail 2 playbooks
+playbooks-1  | 127.0.0.1 - - [04/Dec/2026:11:18:20 +0000] "GET /readyz HTTP/1.1" 200 93 "-" "Python-urllib/3.12"
+playbooks-1  | 172.25.0.1 - - [04/Dec/2026:11:18:20 +0000] "GET /readyz HTTP/1.1" 200 93 "-" "Python-urllib/3.14"

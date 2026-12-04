@@ -1,0 +1,20 @@
+{
+  "service": "reports",
+  "python": "3.12.1",
+  "sqlite": "3.43.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "method": "GET",
+  "path": "/reports/activity",
+  "expected": 200,
+  "requests_per_batch": 20,
+  "median_ms": 34.9144,
+  "sample_ms": [
+    29.3475,
+    34.8332,
+    34.9144,
+    36.6811,
+    39.8834
+  ],
+  "sql_per_request": 5.0,
+  "cpu_total_seconds": 0.928208
+}

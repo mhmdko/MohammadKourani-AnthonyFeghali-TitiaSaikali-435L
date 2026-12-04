@@ -1,0 +1,80 @@
+[
+  {
+    "name": "200 baseline",
+    "path": "/reports/activity",
+    "method": "GET",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "Activity report generated"
+    },
+    "assertions": 1
+  },
+  {
+    "name": "400 invalid input",
+    "path": "/reports/activity?days=0",
+    "method": "GET",
+    "code": 400,
+    "body": {
+      "status": "error",
+      "message": "'days' must be a whole number from 1 to 365"
+    },
+    "assertions": 1
+  },
+  {
+    "name": "401 authentication required",
+    "path": "/reports/activity",
+    "method": "GET",
+    "code": 401,
+    "body": {
+      "status": "error",
+      "message": "Missing authentication token. Log in and send 'Authorization: Bearer <token>'"
+    },
+    "assertions": 1
+  },
+  {
+    "name": "403 role forbidden",
+    "path": "/reports/activity",
+    "method": "GET",
+    "code": 403,
+    "body": {
+      "status": "error",
+      "message": "User does not have permission to perform this operation"
+    },
+    "assertions": 1
+  },
+  {
+    "name": "404 missing resource",
+    "path": "/reports/nonexistent",
+    "method": "GET",
+    "code": 404,
+    "body": {
+      "status": "error",
+      "message": "Endpoint not found"
+    },
+    "assertions": 1
+  },
+  {
+    "name": "500 unexpected error",
+    "path": "/reports/activity",
+    "method": "GET",
+    "code": 500,
+    "body": {
+      "status": "error",
+      "message": "Internal server error"
+    },
+    "assertions": 2
+  },
+  {
+    "name": "503 temporarily unavailable",
+    "path": "/reports/activity",
+    "method": "GET",
+    "code": 503,
+    "body": {
+      "status": "error",
+      "message": "Database temporarily unavailable. Retry later."
+    },
+    "assertions": 2,
+    "retry_after": "2"
+  }
+]

@@ -1,0 +1,31 @@
+$ cd app/services/reports
+$ make test PYTEST_ARGS="--cov-config=../../../.coveragerc --cov=app.services.reports --cov-report=term-missing --cov-report=json:[workspace]/evidence/reports-coverage.json --tb=short -vv"
+python -m pytest ../../../tests/test_reports.py --rootdir=../../.. --cov-config=../../../.coveragerc --cov=app.services.reports --cov-report=term-missing --cov-report=json:[workspace]/evidence/reports-coverage.json --tb=short -vv
+============================= test session starts =============================
+platform win32 -- Python 3.12.1, pytest-9.2.0, pluggy-1.7.0 -- [workspace]/venv312\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: [workspace]/repo
+plugins: cov-7.1.0
+collecting ... collected 9 items
+
+..\..\..\tests\test_reports.py::test_valid_seeded_request PASSED         [ 11%]
+..\..\..\tests\test_reports.py::test_invalid_request PASSED              [ 22%]
+..\..\..\tests\test_reports.py::test_unauthenticated_request PASSED      [ 33%]
+..\..\..\tests\test_reports.py::test_employee_forbidden PASSED           [ 44%]
+..\..\..\tests\test_reports.py::test_missing_resource PASSED             [ 55%]
+..\..\..\tests\test_reports.py::test_fault_response_is_sanitized[unexpected-500-Internal server error] PASSED [ 66%]
+..\..\..\tests\test_reports.py::test_fault_response_is_sanitized[readonly-503-Database temporarily unavailable. Retry later.] PASSED [ 77%]
+..\..\..\tests\test_reports.py::test_service_boundary PASSED             [ 88%]
+..\..\..\tests\test_reports.py::test_incident_analytics_groups_recent_rows PASSED [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.1-final-0 _______________
+
+Name          Stmts   Miss  Cover   Missing
+-------------------------------------------
+__init__.py       0      0   100%
+routes.py        87     18    79%   49-50, 77, 107-108, 134-148, 168-169, 191-196, 227-229
+-------------------------------------------
+TOTAL            87     18    79%
+Coverage JSON written to file [workspace]/evidence/reports-coverage.json
+============================== 9 passed in 6.64s ==============================

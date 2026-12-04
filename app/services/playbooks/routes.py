@@ -12,9 +12,11 @@ Regular Employees have no access to this service.
 
 Author: Titia Saikali
 """
-from datetime import datetime, time
+from datetime import datetime, time, timedelta
 
 from flask import Blueprint, g, request
+from sqlalchemy import text
+from sqlalchemy.orm import selectinload
 from sqlalchemy import func
 
 from app.common.auth import ADMIN, ANALYST, AUDITOR, reject_forbidden, roles_required
@@ -24,6 +26,7 @@ from app.common.validation import get_json_body, require_choice, require_date, r
 from app.extensions import db
 from app.services.incidents.models import INCIDENT_CATEGORIES
 from app.services.logs.service import log_event
+from app.services.notifications.models import Notification
 from app.services.notifications.service import create_notification
 from app.services.playbooks.models import (
     ACTION_STATUSES, NEXT_ACTION_STATUS, PLAYBOOK_SEVERITIES, ActionHistory, Playbook, ResponseAction,
@@ -142,7 +145,7 @@ def get_all_playbooks():
     if severity:
         query = query.filter(Playbook.severity == require_choice(severity, "severity", PLAYBOOK_SEVERITIES))
 
-    playbooks = query.order_by(Playbook.incident_category, Playbook.playbook_id).all()
+    playbooks = query.options(selectinload(Playbook.actions)).order_by(Playbook.incident_category, Playbook.playbook_id).all()
     return success(f"{len(playbooks)} playbook(s) found", {
         "count": len(playbooks), "playbooks": [playbook.to_dict() for playbook in playbooks],
     })
@@ -333,3 +336,29 @@ def delete_playbook(playbook_id):
 
     log_event(actor.user_id, "PLAYBOOK_DELETED", f"'{actor.username}' deleted {summary}", "Warning", SERVICE)
     return success(f"Playbook {playbook_id} deleted successfully")
+
+
+@bp.post("/playbooks/workflow-alerts/scan")
+@roles_required(ADMIN)
+def scan_overdue_actions():
+    """Notify assignees once per pending action older than the configured request threshold."""
+    body = get_json_body(optional=("hours",))
+    hours = require_int(body.get("hours", 24), "hours")
+    if not 1 <= hours <= 720:
+        raise ApiError("'hours' must be from 1 to 720", 400)
+    cutoff = utc_now() - timedelta(hours=hours)
+    action_ids = db.session.execute(text("""
+        INSERT INTO workflow_alerts(action_id)
+        SELECT a.action_id FROM response_actions a JOIN users u ON u.user_id = a.assigned_user_id
+        WHERE a.status = 'Pending' AND a.updated_date <= :cutoff AND u.account_status = 'Active'
+        ON CONFLICT(action_id) DO NOTHING RETURNING action_id
+    """), {"cutoff": cutoff.strftime("%Y-%m-%d %H:%M:%S")}).scalars().all()
+    for action_id in action_ids:
+        action = db.session.get(ResponseAction, action_id)
+        db.session.add(Notification(
+            user_id=action.assigned_user_id, title="Response action is overdue",
+            message=f"Response action {action_id} has been pending for at least {hours} hours.",
+            notification_type="System Notification", severity="Medium",
+        ))
+    db.session.commit()
+    return success("Workflow scan completed", {"alerts_created": len(action_ids), "action_ids": sorted(action_ids)})

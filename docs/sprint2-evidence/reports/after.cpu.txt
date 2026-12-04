@@ -1,0 +1,36 @@
+         85523 function calls (83803 primitive calls) in 0.921 seconds
+
+   Ordered by: cumulative time
+   List reduced from 910 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       20    0.000    0.000    0.928    0.046 profile_service.py:108(request_once)
+       20    0.001    0.000    0.928    0.046 testing.py:204(open)
+       20    0.000    0.000    0.911    0.046 test.py:1062(open)
+       20    0.000    0.000    0.910    0.045 test.py:984(run_wsgi_app)
+       20    0.001    0.000    0.898    0.045 test.py:1230(run_wsgi_app)
+       20    0.001    0.000    0.895    0.045 app.py:1529(__call__)
+       20    0.001    0.000    0.894    0.045 app.py:1479(wsgi_app)
+       20    0.000    0.000    0.867    0.043 app.py:904(full_dispatch_request)
+       20    0.000    0.000    0.863    0.043 app.py:879(dispatch_request)
+       20    0.001    0.000    0.862    0.043 auth.py:121(wrapper)
+       20    0.006    0.000    0.770    0.039 routes.py:212(activity_report)
+      100    0.001    0.000    0.376    0.004 base.py:1420(execute)
+      100    0.001    0.000    0.375    0.004 elements.py:517(_execute_on_connection)
+      100    0.004    0.000    0.374    0.004 base.py:1636(_execute_clauseelement)
+       20    0.001    0.000    0.342    0.017 routes.py:53(_report)
+       60    0.002    0.000    0.335    0.006 query.py:2689(all)
+       20    0.000    0.000    0.330    0.016 service.py:23(log_event)
+  340/100    0.003    0.000    0.325    0.003 state_changes.py:93(_go)
+      100    0.002    0.000    0.322    0.003 base.py:1836(_execute_context)
+       20    0.001    0.000    0.321    0.016 scoping.py:559(commit)
+       20    0.000    0.000    0.318    0.016 session.py:1999(commit)
+    40/20    0.000    0.000    0.318    0.016 <string>:1(commit)
+    40/20    0.002    0.000    0.318    0.016 session.py:1309(commit)
+       80    0.000    0.000    0.307    0.004 session.py:2313(execute)
+       80    0.003    0.000    0.307    0.004 session.py:2141(_execute_internal)
+      100    0.007    0.000    0.286    0.003 base.py:1895(_exec_single_context)
+       80    0.001    0.000    0.283    0.004 context.py:331(orm_execute_statement)
+       60    0.001    0.000    0.272    0.005 query.py:2859(_iter)
+      100    0.001    0.000    0.263    0.003 default.py:963(do_execute)
+      100    0.262    0.003    0.262    0.003 {method 'execute' of 'sqlite3.Cursor' objects}

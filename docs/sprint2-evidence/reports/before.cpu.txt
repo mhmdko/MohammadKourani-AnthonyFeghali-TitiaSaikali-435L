@@ -1,0 +1,36 @@
+         140423 function calls (136623 primitive calls) in 1.402 seconds
+
+   Ordered by: cumulative time
+   List reduced from 919 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       20    0.000    0.000    1.424    0.071 profile_service.py:108(request_once)
+       20    0.001    0.000    1.424    0.071 testing.py:204(open)
+       20    0.000    0.000    1.406    0.070 test.py:1062(open)
+       20    0.001    0.000    1.405    0.070 test.py:984(run_wsgi_app)
+       20    0.001    0.000    1.392    0.070 test.py:1230(run_wsgi_app)
+       20    0.000    0.000    1.390    0.069 app.py:1529(__call__)
+       20    0.001    0.000    1.390    0.069 app.py:1479(wsgi_app)
+       20    0.000    0.000    1.364    0.068 app.py:904(full_dispatch_request)
+       20    0.000    0.000    1.360    0.068 app.py:879(dispatch_request)
+       20    0.001    0.000    1.359    0.068 auth.py:121(wrapper)
+       20    0.010    0.001    1.268    0.063 routes.py:212(activity_report)
+      220    0.001    0.000    0.744    0.003 session.py:2313(execute)
+      220    0.011    0.000    0.742    0.003 session.py:2141(_execute_internal)
+      200    0.003    0.000    0.717    0.004 query.py:2859(_iter)
+      240    0.002    0.000    0.710    0.003 base.py:1420(execute)
+      240    0.001    0.000    0.708    0.003 elements.py:517(_execute_on_connection)
+      240    0.010    0.000    0.707    0.003 base.py:1636(_execute_clauseelement)
+      220    0.002    0.000    0.678    0.003 context.py:331(orm_execute_statement)
+      240    0.006    0.000    0.551    0.002 base.py:1836(_execute_context)
+      240    0.014    0.000    0.524    0.002 base.py:1895(_exec_single_context)
+      160    0.001    0.000    0.510    0.003 query.py:2817(scalar)
+      160    0.005    0.000    0.507    0.003 query.py:2794(one)
+      240    0.001    0.000    0.478    0.002 default.py:963(do_execute)
+      240    0.477    0.002    0.477    0.002 {method 'execute' of 'sqlite3.Cursor' objects}
+       20    0.001    0.000    0.281    0.014 routes.py:53(_report)
+       20    0.000    0.000    0.271    0.014 service.py:23(log_event)
+  480/240    0.005    0.000    0.269    0.001 state_changes.py:93(_go)
+       20    0.001    0.000    0.261    0.013 scoping.py:559(commit)
+       20    0.000    0.000    0.260    0.013 session.py:1999(commit)
+    40/20    0.000    0.000    0.260    0.013 <string>:1(commit)
