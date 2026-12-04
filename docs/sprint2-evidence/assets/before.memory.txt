@@ -1,0 +1,41 @@
+Filename: [workspace]/baseline\app\services\assets\routes.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   251   67.629 MiB   67.629 MiB           3   @bp.get("/search")
+   252                                         @roles_required(ADMIN, ANALYST, AUDITOR)
+   253                                         def search_assets():
+   254                                             """
+   255                                             Author: Anthony Feghali
+   256                                             Search assets. Filters can be combined; all must match.
+   257                                             Who can call it: Security Administrator, Security Analyst, Auditor.
+   258                                             Query parameters:
+   259                                                 name         part of the asset name, any capitalization   e.g. ?name=server
+   260                                                 type         exact asset type                            e.g. ?type=Database
+   261                                                 ip           exact IP address, or the start of one       e.g. ?ip=10.0.1.
+   262                                                 department   part of the department name                 e.g. ?department=finance
+   263                                                 criticality  Low, Medium, High, or Critical
+   264                                                 status       Active, Inactive, or Under Maintenance
+   265                                             """
+   266   67.629 MiB    0.000 MiB          21       filters = {name: request.args.get(name, "").strip() for name in SEARCH_FILTERS}
+   267   67.629 MiB    0.000 MiB           3       if not any(filters.values()):
+   268                                                 raise ApiError(f"Provide at least one search filter: {', '.join(SEARCH_FILTERS)}", 400)
+   269
+   270   67.629 MiB    0.000 MiB           3       query = Asset.query
+   271   67.629 MiB    0.000 MiB           3       if filters["name"]:
+   272                                                 query = query.filter(Asset.asset_name.ilike(f"%{filters['name']}%"))
+   273   67.629 MiB    0.000 MiB           3       if filters["type"]:
+   274                                                 query = query.filter(Asset.asset_type == require_choice(filters["type"], "asset type", ASSET_TYPES))
+   275   67.629 MiB    0.000 MiB           3       if filters["ip"]:
+   276                                                 query = query.filter(Asset.ip_address.like(f"{filters['ip']}%"))
+   277   67.629 MiB    0.000 MiB           3       if filters["department"]:
+   278                                                 query = query.filter(Asset.department.ilike(f"%{filters['department']}%"))
+   279   67.629 MiB    0.000 MiB           3       if filters["criticality"]:
+   280   67.629 MiB    0.000 MiB           6           query = query.filter(Asset.criticality == require_choice(
+   281   67.629 MiB    0.000 MiB           3               filters["criticality"], "criticality", ASSET_CRITICALITIES))
+   282   67.629 MiB    0.000 MiB           3       if filters["status"]:
+   283   67.629 MiB    0.000 MiB           3           query = query.filter(Asset.status == require_choice(filters["status"], "status", ASSET_STATUSES))
+   284
+   285   67.629 MiB    0.000 MiB           3       assets = query.order_by(Asset.asset_id).all()
+   286   67.629 MiB    0.000 MiB          21       used_filters = {name: value for name, value in filters.items() if value}
+   287   67.629 MiB    0.000 MiB           3       return success(f"{len(assets)} asset(s) match the search", {"filters": used_filters, **_asset_list(assets)})

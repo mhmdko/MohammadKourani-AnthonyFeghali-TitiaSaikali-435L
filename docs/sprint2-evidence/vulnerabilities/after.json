@@ -1,0 +1,20 @@
+{
+  "service": "vulnerabilities",
+  "python": "3.12.1",
+  "sqlite": "3.43.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "method": "GET",
+  "path": "/vulnerabilities/search?status=Closed",
+  "expected": 200,
+  "requests_per_batch": 20,
+  "median_ms": 8.5839,
+  "sample_ms": [
+    9.2074,
+    8.0183,
+    6.495,
+    9.9554,
+    8.5839
+  ],
+  "sql_per_request": 2.0,
+  "cpu_total_seconds": 0.256837
+}

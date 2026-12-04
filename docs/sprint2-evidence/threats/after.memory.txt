@@ -1,0 +1,36 @@
+Filename: [workspace]/repo\app\services\threats\routes.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   156   66.566 MiB   66.566 MiB           3   @bp.get("/search")
+   157                                         @roles_required(ADMIN, ANALYST)
+   158                                         def search_threats():
+   159                                             """
+   160                                             Author: Anthony Feghali
+   161                                             Search threat indicators. Filters can be combined; all must match.
+   162                                             Who can call it: Security Administrator, Security Analyst.
+   163                                             Query parameters:
+   164                                                 type      IP Address, Domain, File Hash, Malware Signature, Other
+   165                                                 value     part of the indicator value, any capitalization   e.g. ?value=185.220
+   166                                                 severity  Low, Medium, High, Critical
+   167                                                 source    part of the source name                           e.g. ?source=abuse
+   168                                             """
+   169   66.566 MiB    0.000 MiB          15       filters = {name: request.args.get(name, "").strip() for name in SEARCH_FILTERS}
+   170   66.566 MiB    0.000 MiB           3       if not any(filters.values()):
+   171                                                 raise ApiError(f"Provide at least one search filter: {', '.join(SEARCH_FILTERS)}", 400)
+   172
+   173   66.566 MiB    0.000 MiB           3       query = Threat.query
+   174   66.566 MiB    0.000 MiB           3       if filters["type"]:
+   175                                                 query = query.filter(Threat.threat_type == require_choice(filters["type"], "threat type", THREAT_TYPES))
+   176   66.566 MiB    0.000 MiB           3       if filters["value"]:
+   177                                                 query = query.filter(Threat.threat_value.ilike(f"%{filters['value']}%"))
+   178   66.566 MiB    0.000 MiB           3       if filters["severity"]:
+   179   66.566 MiB    0.000 MiB           3           query = query.filter(Threat.severity == require_choice(filters["severity"], "severity", THREAT_SEVERITIES))
+   180   66.566 MiB    0.000 MiB           3       if filters["source"]:
+   181                                                 query = query.filter(Threat.source.ilike(f"%{filters['source']}%"))
+   182
+   183   66.566 MiB    0.000 MiB           3       threats = query.order_by(Threat.date_added.desc(), Threat.threat_id.desc()).all()
+   184   66.566 MiB    0.000 MiB          15       used_filters = {name: value for name, value in filters.items() if value}
+   185   66.566 MiB    0.000 MiB           6       return success(f"{len(threats)} threat indicator(s) match the search", {
+   186   66.566 MiB    0.000 MiB          42           "filters": used_filters, "count": len(threats), "threats": [_threat_dict(threat) for threat in threats],
+   187                                             })

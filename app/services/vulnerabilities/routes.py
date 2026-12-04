@@ -266,7 +266,7 @@ def search_vulnerabilities():
     if not any(filters.values()):
         raise ApiError(f"Provide at least one search filter: {', '.join(SEARCH_FILTERS)}", 400)
 
-    query = Vulnerability.query.join(Asset, Vulnerability.asset_id == Asset.asset_id)
+    query = Vulnerability.query
     if filters["cve"]:
         query = query.filter(Vulnerability.cve_id.ilike(f"%{filters['cve']}%"))
     if filters["severity"]:
@@ -275,7 +275,7 @@ def search_vulnerabilities():
     if filters["asset_id"]:
         query = query.filter(Vulnerability.asset_id == require_int(filters["asset_id"], "asset_id"))
     if filters["asset"]:
-        query = query.filter(Asset.asset_name.ilike(f"%{filters['asset']}%"))
+        query = query.join(Vulnerability.asset).filter(Asset.asset_name.ilike(f"%{filters['asset']}%"))
     if filters["status"]:
         query = query.filter(Vulnerability.status == require_choice(
             filters["status"], "status", VULNERABILITY_STATUSES))

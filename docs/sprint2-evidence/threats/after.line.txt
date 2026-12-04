@@ -1,0 +1,40 @@
+Timer unit: 1e-07 s
+
+Total time: 0.15105 s
+File: [workspace]/repo\app\services\threats\routes.py
+Function: search_threats at line 156
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   156                                           @bp.get("/search")
+   157                                           @roles_required(ADMIN, ANALYST)
+   158                                           def search_threats():
+   159                                               """
+   160                                               Author: Anthony Feghali
+   161                                               Search threat indicators. Filters can be combined; all must match.
+   162                                               Who can call it: Security Administrator, Security Analyst.
+   163                                               Query parameters:
+   164                                                   type      IP Address, Domain, File Hash, Malware Signature, Other
+   165                                                   value     part of the indicator value, any capitalization   e.g. ?value=185.220
+   166                                                   severity  Low, Medium, High, Critical
+   167                                                   source    part of the source name                           e.g. ?source=abuse
+   168                                               """
+   169        20      68262.0   3413.1      4.5      filters = {name: request.args.get(name, "").strip() for name in SEARCH_FILTERS}
+   170        20        870.0     43.5      0.1      if not any(filters.values()):
+   171                                                   raise ApiError(f"Provide at least one search filter: {', '.join(SEARCH_FILTERS)}", 400)
+   172
+   173        20      45276.0   2263.8      3.0      query = Threat.query
+   174        20        277.0     13.8      0.0      if filters["type"]:
+   175                                                   query = query.filter(Threat.threat_type == require_choice(filters["type"], "threat type", THREAT_TYPES))
+   176        20        181.0      9.1      0.0      if filters["value"]:
+   177                                                   query = query.filter(Threat.threat_value.ilike(f"%{filters['value']}%"))
+   178        20        195.0      9.8      0.0      if filters["severity"]:
+   179        20      99848.0   4992.4      6.6          query = query.filter(Threat.severity == require_choice(filters["severity"], "severity", THREAT_SEVERITIES))
+   180        20        320.0     16.0      0.0      if filters["source"]:
+   181                                                   query = query.filter(Threat.source.ilike(f"%{filters['source']}%"))
+   182
+   183        20     963791.0  48189.6     63.8      threats = query.order_by(Threat.date_added.desc(), Threat.threat_id.desc()).all()
+   184        20       1495.0     74.8      0.1      used_filters = {name: value for name, value in filters.items() if value}
+   185        40      85252.0   2131.3      5.6      return success(f"{len(threats)} threat indicator(s) match the search", {
+   186        20     244730.0  12236.5     16.2          "filters": used_filters, "count": len(threats), "threats": [_threat_dict(threat) for threat in threats],
+   187                                               })

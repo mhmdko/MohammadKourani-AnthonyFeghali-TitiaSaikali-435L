@@ -1,0 +1,66 @@
+$ cd app/services/threats
+$ make clean build package
+python -c "from pathlib import Path; from shutil import rmtree; p = Path('target'); rmtree(p) if p.is_dir() else None"
+pyb --no-venvs compile_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:14:49
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-threats version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\threats
+[INFO]  Going to execute task compile_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled feed.py
+[INFO]  Compiled models.py
+[INFO]  Compiled routes.py
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-threats
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\threats
+        Environments:
+               Tasks: compile_service [39 ms]
+Build finished at 2026-12-04 13:14:50
+Build took 0 seconds (930 ms)
+pyb --no-venvs package_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:14:51
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-threats version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\threats
+[INFO]  Going to execute task package_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled feed.py
+[INFO]  Compiled models.py
+[INFO]  Compiled routes.py
+[INFO]  Packaged [workspace]/repo\app\services\threats\target\eece435l-threats-2.0.0.zip
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-threats
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\threats
+        Environments:
+               Tasks: compile_service [40 ms] package_service [17 ms]
+Build finished at 2026-12-04 13:14:52
+Build took 0 seconds (761 ms)
+
+$ inspect target/eece435l-threats-2.0.0.zip
+app/services/threats/__init__.py
+app/services/threats/feed.py
+app/services/threats/models.py
+app/services/threats/routes.py
+app/services/threats/mock_feed.json
+README.md
+Makefile
+Dockerfile

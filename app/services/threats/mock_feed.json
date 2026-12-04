@@ -1,0 +1,14 @@
+{
+  "indicators": [
+    {
+      "type": "Domain",
+      "value": "Training-Indicator.Example",
+      "severity": "Medium"
+    },
+    {
+      "type": "IP Address",
+      "value": "192.0.2.44",
+      "severity": "High"
+    }
+  ]
+}

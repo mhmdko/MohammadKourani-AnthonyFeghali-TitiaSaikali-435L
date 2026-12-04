@@ -1,0 +1,23 @@
+$ docker image inspect eece435l-assets:local --format {{.Id}}
+sha256:2cdf1a1ea01f5ed95f7787741ec886e1633ed3403008a20d0ac03d584330ebe6
+$ docker compose --project-name eece435l-sprint2-demo port assets 8004
+127.0.0.1:5104
+$ docker compose --project-name eece435l-sprint2-demo stop assets
+ Container eece435l-sprint2-demo-assets-1  Stopping
+ Container eece435l-sprint2-demo-assets-1  Stopped
+$ docker compose --project-name eece435l-sprint2-demo ps -a --format "{{.Service}} {{.State}} {{.Status}}" assets
+assets exited Exited (0) 1 second ago
+$ docker compose --project-name eece435l-sprint2-demo start assets
+ Container eece435l-sprint2-demo-database-1  Starting
+ Container eece435l-sprint2-demo-database-1  Started
+ Container eece435l-sprint2-demo-database-1  Waiting
+ Container eece435l-sprint2-demo-database-1  Exited
+ Container eece435l-sprint2-demo-assets-1  Starting
+ Container eece435l-sprint2-demo-assets-1  Started
+$ docker compose --project-name eece435l-sprint2-demo ps --format "{{.Service}} {{.State}} {{.Status}}" assets
+assets running Up 1 second (health: starting)
+GET http://127.0.0.1:5104/readyz -> 200
+{"status": "success", "message": "Database dependency is ready", "data": {"service": "assets"}}
+$ docker compose --project-name eece435l-sprint2-demo logs --no-color --tail 2 assets
+assets-1  | 172.25.0.1 - - [04/Dec/2026:11:17:19 +0000] "GET /readyz HTTP/1.1" 200 90 "-" "Python-urllib/3.14"
+assets-1  | 172.25.0.1 - - [04/Dec/2026:11:17:19 +0000] "GET /readyz HTTP/1.1" 200 90 "-" "Python-urllib/3.14"

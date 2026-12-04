@@ -1,0 +1,45 @@
+Timer unit: 1e-07 s
+
+Total time: 0.174535 s
+File: [workspace]/repo\app\services\vulnerabilities\routes.py
+Function: search_vulnerabilities at line 251
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   251                                           @bp.get("/search")
+   252                                           @roles_required(ADMIN, ANALYST, AUDITOR)
+   253                                           def search_vulnerabilities():
+   254                                               """
+   255                                               Author: Anthony Feghali
+   256                                               Search vulnerabilities. Filters can be combined; all must match.
+   257                                               Who can call it: Security Administrator, Security Analyst, Auditor.
+   258                                               Query parameters:
+   259                                                   cve       part of the CVE identifier          e.g. ?cve=2024
+   260                                                   severity  Low, Medium, High, Critical
+   261                                                   asset_id  exact affected asset id             e.g. ?asset_id=1
+   262                                                   asset     part of the affected asset's name   e.g. ?asset=payroll
+   263                                                   status    Open, Under Investigation, In Progress, Resolved, Closed
+   264                                               """
+   265        20      57582.0   2879.1      3.3      filters = {name: request.args.get(name, "").strip() for name in SEARCH_FILTERS}
+   266        20        784.0     39.2      0.0      if not any(filters.values()):
+   267                                                   raise ApiError(f"Provide at least one search filter: {', '.join(SEARCH_FILTERS)}", 400)
+   268
+   269        20      38902.0   1945.1      2.2      query = Vulnerability.query
+   270        20        273.0     13.7      0.0      if filters["cve"]:
+   271                                                   query = query.filter(Vulnerability.cve_id.ilike(f"%{filters['cve']}%"))
+   272        20        191.0      9.6      0.0      if filters["severity"]:
+   273                                                   query = query.filter(Vulnerability.severity == require_choice(
+   274                                                       filters["severity"], "severity", VULNERABILITY_SEVERITIES))
+   275        20        154.0      7.7      0.0      if filters["asset_id"]:
+   276                                                   query = query.filter(Vulnerability.asset_id == require_int(filters["asset_id"], "asset_id"))
+   277        20        160.0      8.0      0.0      if filters["asset"]:
+   278                                                   query = query.join(Vulnerability.asset).filter(Asset.asset_name.ilike(f"%{filters['asset']}%"))
+   279        20        160.0      8.0      0.0      if filters["status"]:
+   280        40      89055.0   2226.4      5.1          query = query.filter(Vulnerability.status == require_choice(
+   281        20        180.0      9.0      0.0              filters["status"], "status", VULNERABILITY_STATUSES))
+   282
+   283        20    1167449.0  58372.4     66.9      vulnerabilities = query.order_by(Vulnerability.vulnerability_id).all()
+   284        20       1651.0     82.5      0.1      used_filters = {name: value for name, value in filters.items() if value}
+   285        60      87710.0   1461.8      5.0      return success(f"{len(vulnerabilities)} vulnerability record(s) match the search", {
+   286        40     301095.0   7527.4     17.3          "filters": used_filters, **_vulnerability_list(vulnerabilities),
+   287                                               })

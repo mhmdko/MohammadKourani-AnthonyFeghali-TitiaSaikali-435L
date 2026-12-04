@@ -1,0 +1,36 @@
+$ cd app/services/vulnerabilities
+$ make test PYTEST_ARGS="--cov-config=../../../.coveragerc --cov=app.services.vulnerabilities --cov-report=term-missing --cov-report=json:[workspace]/evidence/vulnerabilities-coverage.json --tb=short -vv"
+python -m pytest ../../../tests/test_vulnerabilities.py --rootdir=../../.. --cov-config=../../../.coveragerc --cov=app.services.vulnerabilities --cov-report=term-missing --cov-report=json:[workspace]/evidence/vulnerabilities-coverage.json --tb=short -vv
+============================= test session starts =============================
+platform win32 -- Python 3.12.1, pytest-9.2.0, pluggy-1.7.0 -- [workspace]/venv312\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: [workspace]/repo
+plugins: cov-7.1.0
+collecting ... collected 13 items
+
+..\..\..\tests\test_vulnerabilities.py::test_valid_seeded_request PASSED [  7%]
+..\..\..\tests\test_vulnerabilities.py::test_invalid_request PASSED      [ 15%]
+..\..\..\tests\test_vulnerabilities.py::test_unauthenticated_request PASSED [ 23%]
+..\..\..\tests\test_vulnerabilities.py::test_employee_forbidden PASSED   [ 30%]
+..\..\..\tests\test_vulnerabilities.py::test_missing_resource PASSED     [ 38%]
+..\..\..\tests\test_vulnerabilities.py::test_fault_response_is_sanitized[unexpected-500-Internal server error] PASSED [ 46%]
+..\..\..\tests\test_vulnerabilities.py::test_fault_response_is_sanitized[readonly-503-Database temporarily unavailable. Retry later.] PASSED [ 53%]
+..\..\..\tests\test_vulnerabilities.py::test_service_boundary PASSED     [ 61%]
+..\..\..\tests\test_vulnerabilities.py::test_cvss_boundaries[0-Low] PASSED [ 69%]
+..\..\..\tests\test_vulnerabilities.py::test_cvss_boundaries[3.9-Low] PASSED [ 76%]
+..\..\..\tests\test_vulnerabilities.py::test_cvss_boundaries[10-Critical] PASSED [ 84%]
+..\..\..\tests\test_vulnerabilities.py::test_cvss_rejects_above_maximum PASSED [ 92%]
+..\..\..\tests\test_vulnerabilities.py::test_secret_replacement_revokes_old_jwt PASSED [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.1-final-0 _______________
+
+Name          Stmts   Miss  Cover   Missing
+-------------------------------------------
+__init__.py       0      0   100%
+models.py        23      0   100%
+routes.py       151     94    38%   49, 54-56, 80-126, 154-156, 176-246, 267, 271, 273, 278, 280, 300-311
+-------------------------------------------
+TOTAL           174     94    46%
+Coverage JSON written to file [workspace]/evidence/vulnerabilities-coverage.json
+============================= 13 passed in 6.81s ==============================

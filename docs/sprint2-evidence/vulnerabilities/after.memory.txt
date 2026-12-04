@@ -1,0 +1,41 @@
+Filename: [workspace]/repo\app\services\vulnerabilities\routes.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   251   67.727 MiB   67.727 MiB           3   @bp.get("/search")
+   252                                         @roles_required(ADMIN, ANALYST, AUDITOR)
+   253                                         def search_vulnerabilities():
+   254                                             """
+   255                                             Author: Anthony Feghali
+   256                                             Search vulnerabilities. Filters can be combined; all must match.
+   257                                             Who can call it: Security Administrator, Security Analyst, Auditor.
+   258                                             Query parameters:
+   259                                                 cve       part of the CVE identifier          e.g. ?cve=2024
+   260                                                 severity  Low, Medium, High, Critical
+   261                                                 asset_id  exact affected asset id             e.g. ?asset_id=1
+   262                                                 asset     part of the affected asset's name   e.g. ?asset=payroll
+   263                                                 status    Open, Under Investigation, In Progress, Resolved, Closed
+   264                                             """
+   265   67.727 MiB    0.000 MiB          18       filters = {name: request.args.get(name, "").strip() for name in SEARCH_FILTERS}
+   266   67.727 MiB    0.000 MiB           3       if not any(filters.values()):
+   267                                                 raise ApiError(f"Provide at least one search filter: {', '.join(SEARCH_FILTERS)}", 400)
+   268
+   269   67.727 MiB    0.000 MiB           3       query = Vulnerability.query
+   270   67.727 MiB    0.000 MiB           3       if filters["cve"]:
+   271                                                 query = query.filter(Vulnerability.cve_id.ilike(f"%{filters['cve']}%"))
+   272   67.727 MiB    0.000 MiB           3       if filters["severity"]:
+   273                                                 query = query.filter(Vulnerability.severity == require_choice(
+   274                                                     filters["severity"], "severity", VULNERABILITY_SEVERITIES))
+   275   67.727 MiB    0.000 MiB           3       if filters["asset_id"]:
+   276                                                 query = query.filter(Vulnerability.asset_id == require_int(filters["asset_id"], "asset_id"))
+   277   67.727 MiB    0.000 MiB           3       if filters["asset"]:
+   278                                                 query = query.join(Vulnerability.asset).filter(Asset.asset_name.ilike(f"%{filters['asset']}%"))
+   279   67.727 MiB    0.000 MiB           3       if filters["status"]:
+   280   67.727 MiB    0.000 MiB           6           query = query.filter(Vulnerability.status == require_choice(
+   281   67.727 MiB    0.000 MiB           3               filters["status"], "status", VULNERABILITY_STATUSES))
+   282
+   283   67.727 MiB    0.000 MiB           3       vulnerabilities = query.order_by(Vulnerability.vulnerability_id).all()
+   284   67.727 MiB    0.000 MiB          18       used_filters = {name: value for name, value in filters.items() if value}
+   285   67.727 MiB    0.000 MiB           9       return success(f"{len(vulnerabilities)} vulnerability record(s) match the search", {
+   286   67.727 MiB    0.000 MiB           6           "filters": used_filters, **_vulnerability_list(vulnerabilities),
+   287                                             })

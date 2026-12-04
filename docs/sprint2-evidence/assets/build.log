@@ -1,0 +1,62 @@
+$ cd app/services/assets
+$ make clean build package
+python -c "from pathlib import Path; from shutil import rmtree; p = Path('target'); rmtree(p) if p.is_dir() else None"
+pyb --no-venvs compile_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:14:26
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-assets version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\assets
+[INFO]  Going to execute task compile_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled models.py
+[INFO]  Compiled routes.py
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-assets
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\assets
+        Environments:
+               Tasks: compile_service [19 ms]
+Build finished at 2026-12-04 13:14:27
+Build took 0 seconds (758 ms)
+pyb --no-venvs package_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:14:28
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-assets version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\assets
+[INFO]  Going to execute task package_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled models.py
+[INFO]  Compiled routes.py
+[INFO]  Packaged [workspace]/repo\app\services\assets\target\eece435l-assets-2.0.0.zip
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-assets
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\assets
+        Environments:
+               Tasks: compile_service [33 ms] package_service [14 ms]
+Build finished at 2026-12-04 13:14:29
+Build took 1 seconds (1407 ms)
+
+$ inspect target/eece435l-assets-2.0.0.zip
+app/services/assets/__init__.py
+app/services/assets/models.py
+app/services/assets/routes.py
+README.md
+Makefile
+Dockerfile

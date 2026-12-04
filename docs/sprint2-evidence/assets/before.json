@@ -1,0 +1,20 @@
+{
+  "service": "assets",
+  "python": "3.12.1",
+  "sqlite": "3.43.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "method": "GET",
+  "path": "/assets/search?criticality=Critical&status=Active",
+  "expected": 200,
+  "requests_per_batch": 20,
+  "median_ms": 6.8252,
+  "sample_ms": [
+    7.8525,
+    7.6013,
+    6.8252,
+    6.5358,
+    6.4001
+  ],
+  "sql_per_request": 2.0,
+  "cpu_total_seconds": 0.226793
+}

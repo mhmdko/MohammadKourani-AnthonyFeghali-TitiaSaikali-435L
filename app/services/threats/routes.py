@@ -24,6 +24,7 @@ from app.common.validation import get_json_body, require_choice, require_text
 from app.extensions import db
 from app.services.logs.service import log_event
 from app.services.notifications.service import create_notification
+from app.services.threats.feed import lookup
 from app.services.threats.models import THREAT_SEVERITIES, THREAT_TYPES, Threat
 from app.services.users.models import User
 
@@ -250,3 +251,12 @@ def delete_threat(threat_id):
 
     log_event(actor.user_id, "THREAT_DELETED", f"'{actor.username}' deleted {summary}", "Warning", SERVICE)
     return success(f"Threat indicator {threat_id} deleted successfully")
+
+
+@bp.get("/feed/lookup")
+@roles_required(ADMIN, ANALYST)
+def enrich_indicator():
+    indicator_type = require_choice(request.args.get("type"), "type", THREAT_TYPES)
+    indicator = _normalize_value(indicator_type, request.args.get("value"))
+    enrichment = lookup(indicator_type, indicator, _normalize_value)
+    return success("Indicator lookup completed", enrichment)

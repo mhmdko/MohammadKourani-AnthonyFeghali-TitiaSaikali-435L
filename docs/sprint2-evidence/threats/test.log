@@ -1,0 +1,34 @@
+$ cd app/services/threats
+$ make test PYTEST_ARGS="--cov-config=../../../.coveragerc --cov=app.services.threats --cov-report=term-missing --cov-report=json:[workspace]/evidence/threats-coverage.json --tb=short -vv"
+python -m pytest ../../../tests/test_threats.py --rootdir=../../.. --cov-config=../../../.coveragerc --cov=app.services.threats --cov-report=term-missing --cov-report=json:[workspace]/evidence/threats-coverage.json --tb=short -vv
+============================= test session starts =============================
+platform win32 -- Python 3.12.1, pytest-9.2.0, pluggy-1.7.0 -- [workspace]/venv312\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: [workspace]/repo
+plugins: cov-7.1.0
+collecting ... collected 10 items
+
+..\..\..\tests\test_threats.py::test_valid_seeded_request PASSED         [ 10%]
+..\..\..\tests\test_threats.py::test_invalid_request PASSED              [ 20%]
+..\..\..\tests\test_threats.py::test_unauthenticated_request PASSED      [ 30%]
+..\..\..\tests\test_threats.py::test_employee_forbidden PASSED           [ 40%]
+..\..\..\tests\test_threats.py::test_missing_resource PASSED             [ 50%]
+..\..\..\tests\test_threats.py::test_fault_response_is_sanitized[unexpected-500-Internal server error] PASSED [ 60%]
+..\..\..\tests\test_threats.py::test_fault_response_is_sanitized[readonly-503-Database temporarily unavailable. Retry later.] PASSED [ 70%]
+..\..\..\tests\test_threats.py::test_service_boundary PASSED             [ 80%]
+..\..\..\tests\test_threats.py::test_feed_returns_normalized_match_and_source PASSED [ 90%]
+..\..\..\tests\test_threats.py::test_feed_http_success_and_failure PASSED [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.1-final-0 _______________
+
+Name          Stmts   Miss  Cover   Missing
+-------------------------------------------
+__init__.py       0      0   100%
+feed.py          31      3    90%   21, 27, 30
+models.py        17      0   100%
+routes.py       128     64    50%   43, 46-48, 55, 67-77, 91-122, 171, 175, 177, 180-185, 203-233, 246-253
+-------------------------------------------
+TOTAL           176     67    62%
+Coverage JSON written to file [workspace]/evidence/threats-coverage.json
+============================= 10 passed in 10.04s =============================
