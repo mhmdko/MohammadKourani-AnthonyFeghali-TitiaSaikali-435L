@@ -1,0 +1,33 @@
+[2026-12-04 13:11:18,685] WARNING in feed: Threat feed failure (URLError)
+Database initialized from the course fixtures.
+
+=== Users | Throttling ===
+Fixed window: 2 attempts in 60 seconds
+POST /users/login -> 401 Invalid username or password
+POST /users/login -> 401 Invalid username or password
+POST /users/login -> 429 Login rate limit exceeded. Retry later.
+Retry-After: 60
+POST /users/login -> 401 Invalid username or password
+
+=== Vulnerabilities | Signing key file replacement ===
+POST /users/login -> 200 Login successful
+GET /vulnerabilities -> 200 6 vulnerability record(s) found
+Signing key file replaced and reloaded
+GET /vulnerabilities -> 401 Invalid authentication token
+POST /users/login -> 200 Login successful
+GET /vulnerabilities -> 200 6 vulnerability record(s) found
+
+=== Threats | Feed dependency down ===
+GET /threats/feed/lookup?type=Domain&value=training-indicator.example -> 503 Threat-intelligence feed temporarily unavailable
+Retry-After: 2
+
+=== Logs | Readiness states ===
+GET /logs/readyz -> 200 Database dependency is ready
+Audit table renamed in this disposable fixture to simulate unavailable schema
+GET / -> 200 Security Incident Response API is running
+GET /logs/readyz -> 503 Database dependency is unavailable
+
+=== Assets | Compound query plan ===
+Without index: [(2, 0, 216, 'SCAN assets')]
+Existing database migrated.
+With index: [(2, 0, 54, 'SEARCH assets USING COVERING INDEX ix_assets_criticality_status (criticality=? AND status=?)')]

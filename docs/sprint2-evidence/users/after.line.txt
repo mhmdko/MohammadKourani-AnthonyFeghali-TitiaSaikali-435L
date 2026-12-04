@@ -1,0 +1,52 @@
+Timer unit: 1e-07 s
+
+Total time: 0.795891 s
+File: [workspace]/repo\app\services\users\routes.py
+Function: login at line 135
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   135                                           @bp.post("/login")
+   136                                           def login():
+   137                                               """
+   138                                               Author: Mohammad Kourani
+   139                                               Check a username (or email) and password, and return a login token.
+   140                                               Who can call it: anyone with an Active account.
+   141                                               Body: username or email, password
+   142                                               """
+   143        20    2963227.0 148161.4     37.2      enforce_login_rate()
+   144        20     128586.0   6429.3      1.6      body = get_json_body(required=("password",), optional=("username", "email"))
+   145        20        718.0     35.9      0.0      identifier = body.get("username") or body.get("email")
+   146        20        362.0     18.1      0.0      if not identifier or not isinstance(identifier, str):
+   147                                                   raise ApiError("Provide a username or email", 400)
+   148        20        263.0     13.2      0.0      password = body["password"]
+   149        20        305.0     15.2      0.0      if not isinstance(password, str):
+   150                                                   raise ApiError("'password' must be text", 400)
+   151
+   152        60     144312.0   2405.2      1.8      user = User.query.filter(or_(
+   153        20     165692.0   8284.6      2.1          func.lower(User.username) == identifier.lower(),
+   154        20     124600.0   6230.0      1.6          func.lower(User.email) == identifier.lower(),
+   155        20    1072147.0  53607.3     13.5      )).first()
+   156
+   157                                               # Same message whether the username or the password is wrong,
+   158                                               # so attackers cannot tell which usernames exist.
+   159        20        193.0      9.7      0.0      if user is None or not user.check_password(password):
+   160        40    3352340.0  83808.5     42.1          log_event(user.user_id if user else None, "LOGIN_FAILED",
+   161        20        668.0     33.4      0.0                    f"Failed login attempt for '{identifier}'", "Warning", SERVICE)
+   162        20       5494.0    274.7      0.1          raise ApiError("Invalid username or password", 401)
+   163
+   164                                               if user.account_status != "Active":
+   165                                                   log_event(user.user_id, "LOGIN_FAILED",
+   166                                                             f"Login blocked for '{user.username}': account is {user.account_status}",
+   167                                                             "Warning", SERVICE)
+   168                                                   raise ApiError(f"Account is {user.account_status}. Contact an administrator", 403)
+   169
+   170                                               user.last_login_date = utc_now()
+   171                                               db.session.commit()
+   172                                               log_event(user.user_id, "LOGIN_SUCCESS", f"'{user.username}' logged in", "Information", SERVICE)
+   173
+   174                                               return success("Login successful", {
+   175                                                   "token": create_token(user),
+   176                                                   "token_type": "Bearer",
+   177                                                   "user": user.to_dict(),
+   178                                               })

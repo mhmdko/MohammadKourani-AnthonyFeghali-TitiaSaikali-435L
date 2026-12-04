@@ -21,6 +21,7 @@ from app.common.errors import ApiError, success
 from app.common.validation import (
     get_json_body, require_choice, require_date, require_int, require_text,
 )
+from app.common.readiness import readiness
 from app.extensions import db
 from app.services.logs.models import LOG_SEVERITIES, Log
 from app.services.logs.service import log_event
@@ -41,6 +42,12 @@ def _get_log_or_404(log_id):
 
 def _log_list(log_records):
     return {"count": len(log_records), "logs": [record.to_dict() for record in log_records]}
+
+
+@bp.get("/readyz")
+def audit_readiness():
+    """Reports whether the audit service's database tables can be read."""
+    return readiness("logs")
 
 
 # ---------- 1. Create Log Record ----------

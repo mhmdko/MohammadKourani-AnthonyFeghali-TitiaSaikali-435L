@@ -1,0 +1,32 @@
+Timer unit: 1e-07 s
+
+Total time: 0.164901 s
+File: [workspace]/baseline\app\services\notifications\routes.py
+Function: get_user_notifications at line 88
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    88                                           @bp.get("/user/<int:user_id>")
+    89                                           @roles_required(*ALL_ROLES)
+    90                                           def get_user_notifications(user_id):
+    91                                               """
+    92                                               Author: Mohammad Kourani
+    93                                               List all notifications for one user, newest first.
+    94                                               Who can call it: all roles (analysts and employees only for themselves).
+    95                                               """
+    96        20       3989.0    199.4      0.2      actor = g.current_user
+    97        20       2204.0    110.2      0.1      _check_owner(actor, user_id)
+    98        20      42165.0   2108.2      2.6      user = db.session.get(User, user_id)
+    99        20        200.0     10.0      0.0      if user is None:
+   100                                                   raise ApiError(f"User with id {user_id} not found", 404)
+   101
+   102        20        232.0     11.6      0.0      notifications = (
+   103        20     145083.0   7254.1      8.8          Notification.query.filter(Notification.user_id == user_id)
+   104        20      72693.0   3634.7      4.4          .order_by(Notification.creation_date.desc(), Notification.notification_id.desc())
+   105        20    1022046.0  51102.3     62.0          .all()
+   106                                               )
+   107        20        153.0      7.7      0.0      message = (
+   108        20       4569.0    228.4      0.3          f"{len(notifications)} notification(s) found for user '{user.username}'"
+   109        20        573.0     28.6      0.0          if notifications else f"No notifications found for user '{user.username}'"
+   110                                               )
+   111        20     355103.0  17755.2     21.5      return success(message, {"user_id": user_id, **_notification_list(notifications)})

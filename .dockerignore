@@ -1,0 +1,16 @@
+.git
+**/__pycache__
+**/target
+**/.coverage*
+**/.pytest_cache
+.env
+.secrets
+.env.*
+.venv
+venv
+instance
+docs
+postman
+tests
+*.db
+*.sqlite3

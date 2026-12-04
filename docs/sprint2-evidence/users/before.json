@@ -1,0 +1,20 @@
+{
+  "service": "users",
+  "python": "3.12.1",
+  "sqlite": "3.43.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "method": "POST",
+  "path": "/users/login",
+  "expected": 401,
+  "requests_per_batch": 20,
+  "median_ms": 27.7027,
+  "sample_ms": [
+    28.0761,
+    27.7027,
+    26.058,
+    24.4327,
+    27.7043
+  ],
+  "sql_per_request": 2.0,
+  "cpu_total_seconds": 0.632636
+}

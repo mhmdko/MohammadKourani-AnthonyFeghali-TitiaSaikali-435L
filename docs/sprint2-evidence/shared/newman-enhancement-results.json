@@ -1,0 +1,313 @@
+[
+  {
+    "name": "Audit readiness",
+    "path": "/logs/readyz",
+    "method": "GET",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "Database dependency is ready",
+      "data": {
+        "service": "logs"
+      }
+    },
+    "assertions": 1
+  },
+  {
+    "name": "Notifications version one",
+    "path": "/notifications/user/2",
+    "method": "GET",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "2 notification(s) found for user 'analyst'",
+      "data": {
+        "user_id": 2,
+        "count": 2,
+        "unread": 1,
+        "notifications": [
+          {
+            "notification_id": 3,
+            "user_id": 2,
+            "title": "Malicious IP added",
+            "message": "A new malicious IP was added to threat intelligence.",
+            "notification_type": "Threat Alert",
+            "severity": "Critical",
+            "status": "Read",
+            "creation_date": "2026-10-06 10:00:00",
+            "read_date": "2026-10-06 10:30:00"
+          },
+          {
+            "notification_id": 2,
+            "user_id": 2,
+            "title": "Incident assigned to you",
+            "message": "Incident #1 has been assigned to you for investigation.",
+            "notification_type": "Incident Assignment",
+            "severity": "Medium",
+            "status": "Unread",
+            "creation_date": "2026-10-05 09:00:00",
+            "read_date": null
+          }
+        ]
+      }
+    },
+    "assertions": 1
+  },
+  {
+    "name": "Notifications version two",
+    "path": "/notifications/v2/inbox/2?unread_only=true&limit=1",
+    "method": "GET",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "Inbox retrieved",
+      "data": {
+        "api_version": 2,
+        "user_id": 2,
+        "has_more": false,
+        "items": [
+          {
+            "notification_id": 2,
+            "user_id": 2,
+            "title": "Incident assigned to you",
+            "message": "Incident #1 has been assigned to you for investigation.",
+            "notification_type": "Incident Assignment",
+            "severity": "Medium",
+            "status": "Unread",
+            "creation_date": "2026-10-05 09:00:00",
+            "read_date": null
+          }
+        ]
+      }
+    },
+    "assertions": 1
+  },
+  {
+    "name": "Asset compound search",
+    "path": "/assets/search?criticality=Critical&status=Active",
+    "method": "GET",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "2 asset(s) match the search",
+      "data": {
+        "filters": {
+          "criticality": "Critical",
+          "status": "Active"
+        },
+        "count": 2,
+        "assets": [
+          {
+            "asset_id": 1,
+            "asset_name": "Payroll Database Server",
+            "asset_type": "Database",
+            "ip_address": "10.0.1.15",
+            "operating_system": "Ubuntu 22.04 LTS",
+            "department": "Finance",
+            "owner": {
+              "user_id": 1,
+              "username": "admin",
+              "full_name": "Rana Khalil"
+            },
+            "location": "Beirut HQ, Server Room A",
+            "criticality": "Critical",
+            "status": "Active",
+            "created_date": "2026-09-05 09:00:00",
+            "updated_date": "2026-09-05 09:00:00"
+          },
+          {
+            "asset_id": 4,
+            "asset_name": "Core Firewall",
+            "asset_type": "Network Device",
+            "ip_address": "10.0.0.1",
+            "operating_system": "FortiOS 7.4",
+            "department": "IT Security",
+            "owner": {
+              "user_id": 1,
+              "username": "admin",
+              "full_name": "Rana Khalil"
+            },
+            "location": "Beirut HQ, Server Room A",
+            "criticality": "Critical",
+            "status": "Active",
+            "created_date": "2026-09-06 10:30:00",
+            "updated_date": "2026-09-06 10:30:00"
+          }
+        ]
+      }
+    },
+    "assertions": 1
+  },
+  {
+    "name": "Normalized threat feed match",
+    "path": "/threats/feed/lookup?type=Domain&value=TRAINING-INDICATOR.EXAMPLE",
+    "method": "GET",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "Indicator lookup completed",
+      "data": {
+        "source": "EECE 435L mock feed",
+        "matches": [
+          {
+            "type": "Domain",
+            "value": "training-indicator.example",
+            "severity": "Medium"
+          }
+        ]
+      }
+    },
+    "assertions": 1
+  },
+  {
+    "name": "Threat feed miss",
+    "path": "/threats/feed/lookup?type=Domain&value=unknown.example",
+    "method": "GET",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "Indicator lookup completed",
+      "data": {
+        "source": "EECE 435L mock feed",
+        "matches": []
+      }
+    },
+    "assertions": 1
+  },
+  {
+    "name": "Save assigned incident",
+    "path": "/incidents/saved/1",
+    "method": "PUT",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "Investigation saved",
+      "data": {
+        "incident_id": 1
+      }
+    },
+    "assertions": 1
+  },
+  {
+    "name": "List bookmarks",
+    "path": "/incidents/saved",
+    "method": "GET",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "Saved investigations retrieved",
+      "data": {
+        "items": [
+          {
+            "incident_id": 1,
+            "title": "Phishing email targeting payroll team",
+            "status": "Under Investigation"
+          }
+        ]
+      }
+    },
+    "assertions": 2
+  },
+  {
+    "name": "Delete bookmark",
+    "path": "/incidents/saved/1",
+    "method": "DELETE",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "Investigation removed from saved list"
+    },
+    "assertions": 1
+  },
+  {
+    "name": "Incident trend groups",
+    "path": "/reports/analytics/incident-trends?days=365",
+    "method": "GET",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "Incident trends generated",
+      "data": {
+        "from_utc": "2025-12-04 11:19:17",
+        "through_utc": "2026-12-04 11:19:17",
+        "groups": [
+          {
+            "date": "2026-10-01",
+            "severity": "High",
+            "count": 1,
+            "mean_resolution_hours": null
+          },
+          {
+            "date": "2026-10-02",
+            "severity": "Critical",
+            "count": 1,
+            "mean_resolution_hours": null
+          },
+          {
+            "date": "2026-10-03",
+            "severity": "High",
+            "count": 1,
+            "mean_resolution_hours": 6.75
+          },
+          {
+            "date": "2026-10-04",
+            "severity": "Medium",
+            "count": 1,
+            "mean_resolution_hours": null
+          },
+          {
+            "date": "2026-10-05",
+            "severity": "Medium",
+            "count": 1,
+            "mean_resolution_hours": 13.92
+          },
+          {
+            "date": "2026-10-06",
+            "severity": "Critical",
+            "count": 1,
+            "mean_resolution_hours": null
+          },
+          {
+            "date": "2026-10-07",
+            "severity": "Low",
+            "count": 1,
+            "mean_resolution_hours": null
+          }
+        ]
+      }
+    },
+    "assertions": 1
+  },
+  {
+    "name": "Scan overdue actions",
+    "path": "/playbooks/workflow-alerts/scan",
+    "method": "POST",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "Workflow scan completed",
+      "data": {
+        "alerts_created": 1,
+        "action_ids": [
+          3
+        ]
+      }
+    },
+    "assertions": 2
+  },
+  {
+    "name": "Rescan without duplicate alerts",
+    "path": "/playbooks/workflow-alerts/scan",
+    "method": "POST",
+    "code": 200,
+    "body": {
+      "status": "success",
+      "message": "Workflow scan completed",
+      "data": {
+        "alerts_created": 0,
+        "action_ids": []
+      }
+    },
+    "assertions": 2
+  }
+]

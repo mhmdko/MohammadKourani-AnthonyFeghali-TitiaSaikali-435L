@@ -1,0 +1,65 @@
+$ cd app/services/notifications
+$ make clean build package
+python -c "from pathlib import Path; from shutil import rmtree; p = Path('target'); rmtree(p) if p.is_dir() else None"
+pyb --no-venvs compile_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:14:06
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-notifications version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\notifications
+[INFO]  Going to execute task compile_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled models.py
+[INFO]  Compiled routes.py
+[INFO]  Compiled service.py
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-notifications
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\notifications
+        Environments:
+               Tasks: compile_service [36 ms]
+Build finished at 2026-12-04 13:14:07
+Build took 0 seconds (891 ms)
+pyb --no-venvs package_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:14:08
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-notifications version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\notifications
+[INFO]  Going to execute task package_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled models.py
+[INFO]  Compiled routes.py
+[INFO]  Compiled service.py
+[INFO]  Packaged [workspace]/repo\app\services\notifications\target\eece435l-notifications-2.0.0.zip
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-notifications
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\notifications
+        Environments:
+               Tasks: compile_service [34 ms] package_service [16 ms]
+Build finished at 2026-12-04 13:14:09
+Build took 0 seconds (938 ms)
+
+$ inspect target/eece435l-notifications-2.0.0.zip
+app/services/notifications/__init__.py
+app/services/notifications/models.py
+app/services/notifications/routes.py
+app/services/notifications/service.py
+README.md
+Makefile
+Dockerfile

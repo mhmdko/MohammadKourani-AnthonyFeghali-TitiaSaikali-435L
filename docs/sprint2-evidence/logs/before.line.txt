@@ -1,0 +1,44 @@
+Timer unit: 1e-07 s
+
+Total time: 0.2747 s
+File: [workspace]/baseline\app\services\logs\routes.py
+Function: search_logs at line 103
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+   103                                           @bp.get("/search")
+   104                                           @roles_required(ADMIN, AUDITOR, ANALYST)
+   105                                           def search_logs():
+   106                                               """
+   107                                               Author: Mohammad Kourani
+   108                                               Search audit records. Filters can be combined; all must match.
+   109                                               Who can call it: Security Administrator, Auditor, Security Analyst.
+   110                                               Query parameters:
+   111                                                   user_id   exact user id                     e.g. ?user_id=1
+   112                                                   date      day in YYYY-MM-DD                 e.g. ?date=2026-10-01
+   113                                                   action    part of the action code           e.g. ?action=login
+   114                                                   severity  Information/Warning/Error/Critical
+   115                                                   service   related service name              e.g. ?service=Users
+   116                                               """
+   117        20      85724.0   4286.2      3.1      filters = {name: request.args.get(name, "").strip() for name in SEARCH_FILTERS}
+   118        20        928.0     46.4      0.0      if not any(filters.values()):
+   119                                                   raise ApiError(f"Provide at least one search filter: {', '.join(SEARCH_FILTERS)}", 400)
+   120
+   121        20      51117.0   2555.8      1.9      query = Log.query
+   122        20        351.0     17.6      0.0      if filters["user_id"]:
+   123                                                   query = query.filter(Log.user_id == require_int(filters["user_id"], "user_id"))
+   124        20        187.0      9.3      0.0      if filters["date"]:
+   125                                                   day = require_date(filters["date"], "date")
+   126                                                   query = query.filter(func.date(Log.timestamp) == day.isoformat())
+   127        20        161.0      8.1      0.0      if filters["action"]:
+   128                                                   query = query.filter(Log.action.ilike(f"%{filters['action']}%"))
+   129        20        222.0     11.1      0.0      if filters["severity"]:
+   130        20     141601.0   7080.1      5.2          query = query.filter(Log.severity == require_choice(filters["severity"], "severity", LOG_SEVERITIES))
+   131        20        573.0     28.6      0.0      if filters["service"]:
+   132                                                   query = query.filter(func.lower(Log.related_service) == filters["service"].lower())
+   133
+   134        20    2116658.0 105832.9     77.1      log_records = query.order_by(Log.timestamp.desc(), Log.log_id.desc()).all()
+   135        20       2085.0    104.2      0.1      used_filters = {name: value for name, value in filters.items() if value}
+   136        60     144898.0   2415.0      5.3      return success(f"{len(log_records)} log(s) match the search", {
+   137        40     202497.0   5062.4      7.4          "filters": used_filters, **_log_list(log_records),
+   138                                               })

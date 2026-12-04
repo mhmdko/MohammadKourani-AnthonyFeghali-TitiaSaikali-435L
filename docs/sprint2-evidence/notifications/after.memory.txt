@@ -1,0 +1,28 @@
+Filename: [workspace]/repo\app\services\notifications\routes.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+    88   67.148 MiB   67.148 MiB           3   @bp.get("/user/<int:user_id>")
+    89                                         @roles_required(*ALL_ROLES)
+    90                                         def get_user_notifications(user_id):
+    91                                             """
+    92                                             Author: Mohammad Kourani
+    93                                             List all notifications for one user, newest first.
+    94                                             Who can call it: all roles (analysts and employees only for themselves).
+    95                                             """
+    96   67.148 MiB    0.000 MiB           3       actor = g.current_user
+    97   67.148 MiB    0.000 MiB           3       _check_owner(actor, user_id)
+    98   67.148 MiB    0.000 MiB           3       user = db.session.get(User, user_id)
+    99   67.148 MiB    0.000 MiB           3       if user is None:
+   100                                                 raise ApiError(f"User with id {user_id} not found", 404)
+   101
+   102   67.148 MiB    0.000 MiB           3       notifications = (
+   103   67.148 MiB    0.000 MiB           3           Notification.query.filter(Notification.user_id == user_id)
+   104   67.148 MiB    0.000 MiB           3           .order_by(Notification.creation_date.desc(), Notification.notification_id.desc())
+   105   67.148 MiB    0.000 MiB           3           .all()
+   106                                             )
+   107   67.148 MiB    0.000 MiB           3       message = (
+   108   67.148 MiB    0.000 MiB           3           f"{len(notifications)} notification(s) found for user '{user.username}'"
+   109   67.148 MiB    0.000 MiB           3           if notifications else f"No notifications found for user '{user.username}'"
+   110                                             )
+   111   67.148 MiB    0.000 MiB           3       return success(message, {"user_id": user_id, **_notification_list(notifications)})

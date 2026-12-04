@@ -1,0 +1,65 @@
+$ cd app/services/logs
+$ make clean build package
+python -c "from pathlib import Path; from shutil import rmtree; p = Path('target'); rmtree(p) if p.is_dir() else None"
+pyb --no-venvs compile_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:13:42
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-logs version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\logs
+[INFO]  Going to execute task compile_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled models.py
+[INFO]  Compiled routes.py
+[INFO]  Compiled service.py
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-logs
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\logs
+        Environments:
+               Tasks: compile_service [44 ms]
+Build finished at 2026-12-04 13:13:43
+Build took 1 seconds (1107 ms)
+pyb --no-venvs package_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:13:44
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-logs version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\logs
+[INFO]  Going to execute task package_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled models.py
+[INFO]  Compiled routes.py
+[INFO]  Compiled service.py
+[INFO]  Packaged [workspace]/repo\app\services\logs\target\eece435l-logs-2.0.0.zip
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-logs
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\logs
+        Environments:
+               Tasks: compile_service [34 ms] package_service [17 ms]
+Build finished at 2026-12-04 13:13:46
+Build took 1 seconds (1161 ms)
+
+$ inspect target/eece435l-logs-2.0.0.zip
+app/services/logs/__init__.py
+app/services/logs/models.py
+app/services/logs/routes.py
+app/services/logs/service.py
+README.md
+Makefile
+Dockerfile

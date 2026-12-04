@@ -1,0 +1,334 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 5.61kB done
+#1 DONE 0.0s
+
+#2 [users internal] load build definition from Dockerfile
+#2 transferring dockerfile: 762B 0.0s done
+#2 DONE 0.1s
+
+#3 [incidents internal] load build definition from Dockerfile
+#3 transferring dockerfile: 766B 0.0s done
+#3 DONE 0.1s
+
+#4 [vulnerabilities internal] load build definition from Dockerfile
+#4 transferring dockerfile: 772B 0.0s done
+#4 DONE 0.2s
+
+#5 [assets internal] load build definition from Dockerfile
+#5 transferring dockerfile: 763B 0.0s done
+#5 DONE 0.2s
+
+#6 [playbooks internal] load build definition from Dockerfile
+#6 transferring dockerfile: 766B 0.0s done
+#6 DONE 0.2s
+
+#7 [threats internal] load build definition from Dockerfile
+#7 transferring dockerfile: 764B 0.0s done
+#7 DONE 0.2s
+
+#8 [assets internal] load metadata for docker.io/library/python:3.12-slim
+#8 ...
+
+#9 [notifications internal] load build definition from Dockerfile
+#9 transferring dockerfile: 770B 0.0s done
+#9 DONE 0.2s
+
+#10 [reports internal] load build definition from Dockerfile
+#10 transferring dockerfile: 764B 0.0s done
+#10 DONE 0.3s
+
+#8 [reports internal] load metadata for docker.io/library/python:3.12-slim
+#8 ...
+
+#11 [logs internal] load build definition from Dockerfile
+#11 transferring dockerfile: 761B 0.0s done
+#11 DONE 0.3s
+
+#12 [database internal] load .dockerignore
+#12 transferring context: 178B 0.0s done
+#12 DONE 0.1s
+
+#8 [logs internal] load metadata for docker.io/library/python:3.12-slim
+#8 DONE 0.4s
+
+#13 [incidents internal] load build context
+#13 ...
+
+#12 [logs internal] load .dockerignore
+#12 transferring context: 178B 0.0s done
+#12 DONE 0.1s
+
+#14 [logs 1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#14 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.2s done
+#14 DONE 0.3s
+
+#13 [logs internal] load build context
+#13 transferring context: 90.10kB 0.3s done
+#13 transferring context: 90.10kB 0.3s done
+#13 DONE 0.4s
+
+#15 [vulnerabilities 2/7] WORKDIR /srv/project
+#15 CACHED
+
+#16 [users 3/7] RUN addgroup --system app && adduser --system --ingroup app app     && mkdir -p /srv/data && chown app:app /srv/data
+#16 CACHED
+
+#17 [users 4/7] COPY requirements.txt .
+#17 DONE 0.2s
+
+#18 [vulnerabilities 5/7] RUN pip install --no-cache-dir -r requirements.txt 'gunicorn>=23,<25'
+#18 7.192 Collecting gunicorn<25,>=23
+#18 7.846   Downloading gunicorn-24.1.1-py3-none-any.whl.metadata (4.6 kB)
+#18 8.130 Collecting Flask~=3.1 (from -r requirements.txt (line 3))
+#18 8.274   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#18 8.468 Collecting Flask-SQLAlchemy~=3.1 (from -r requirements.txt (line 4))
+#18 8.593   Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl.metadata (3.4 kB)
+#18 8.768 Collecting PyJWT~=2.9 (from -r requirements.txt (line 5))
+#18 8.905   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#18 9.122 Collecting python-dotenv~=1.0 (from -r requirements.txt (line 6))
+#18 9.257   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#18 11.32 Collecting SQLAlchemy~=2.0.0 (from -r requirements.txt (line 7))
+#18 11.48   Downloading sqlalchemy-2.0.58-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.6 kB)
+#18 11.70 Collecting packaging (from gunicorn<25,>=23)
+#18 11.83   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#18 11.97 Collecting blinker>=1.9.0 (from Flask~=3.1->-r requirements.txt (line 3))
+#18 12.10   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#18 12.25 Collecting click>=8.1.3 (from Flask~=3.1->-r requirements.txt (line 3))
+#18 12.38   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#18 12.53 Collecting itsdangerous>=2.2.0 (from Flask~=3.1->-r requirements.txt (line 3))
+#18 12.65   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#18 12.80 Collecting jinja2>=3.1.2 (from Flask~=3.1->-r requirements.txt (line 3))
+#18 12.92   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#18 13.25 Collecting markupsafe>=2.1.1 (from Flask~=3.1->-r requirements.txt (line 3))
+#18 13.36   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#18 13.73 Collecting werkzeug>=3.1.0 (from Flask~=3.1->-r requirements.txt (line 3))
+#18 13.83   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#18 15.45 Collecting greenlet>=1 (from SQLAlchemy~=2.0.0->-r requirements.txt (line 7))
+#18 15.57   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#18 15.74 Collecting typing-extensions>=4.6.0 (from SQLAlchemy~=2.0.0->-r requirements.txt (line 7))
+#18 15.84   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#18 15.99 Downloading gunicorn-24.1.1-py3-none-any.whl (114 kB)
+#18 16.57 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#18 16.97 Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl (25 kB)
+#18 17.16 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#18 17.40 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#18 17.63 Downloading sqlalchemy-2.0.58-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.5 MB)
+#18 25.79    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 330.6 kB/s eta 0:00:00
+#18 25.93 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#18 26.08 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#18 26.67 Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+#18 28.23    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 375.4 kB/s eta 0:00:00
+#18 28.35 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#18 28.60 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#18 28.99 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#18 29.12 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#18 29.31 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#18 29.60 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#18 29.87 Installing collected packages: typing-extensions, python-dotenv, PyJWT, packaging, markupsafe, itsdangerous, greenlet, click, blinker, werkzeug, SQLAlchemy, jinja2, gunicorn, Flask, Flask-SQLAlchemy
+#18 36.47 Successfully installed Flask-3.1.3 Flask-SQLAlchemy-3.1.1 PyJWT-2.15.1 SQLAlchemy-2.0.58 blinker-1.9.0 click-8.5.1 greenlet-3.5.6 gunicorn-24.1.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 python-dotenv-1.2.4 typing-extensions-4.16.0 werkzeug-3.1.9
+#18 36.48 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#18 37.42
+#18 37.42 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#18 37.42 [notice] To update, run: pip install --upgrade pip
+#18 DONE 38.1s
+
+#19 [reports 6/7] COPY app ./app
+#19 DONE 1.1s
+
+#20 [threats 7/7] COPY database ./database
+#20 DONE 0.2s
+
+#21 [incidents] exporting to image
+#21 exporting layers
+#21 exporting layers 5.0s done
+#21 exporting manifest sha256:4430cf8ad2a8691f0c9300a349d6c5b72f23b926c8523375f4dbe92ab8c75061
+#21 exporting manifest sha256:4430cf8ad2a8691f0c9300a349d6c5b72f23b926c8523375f4dbe92ab8c75061 0.3s done
+#21 exporting config sha256:201826456462b91c8a3aa9c23422f31f7752e78736f07933675f4fdcb6d07387
+#21 exporting config sha256:201826456462b91c8a3aa9c23422f31f7752e78736f07933675f4fdcb6d07387 0.4s done
+#21 exporting attestation manifest sha256:1a6b58cee91df6ee1cc36ff036f82a44485eafa97b9f911c6bc4e2f097753191
+#21 ...
+
+#22 [logs] exporting to image
+#22 exporting layers 5.0s done
+#22 exporting manifest sha256:af4fb6bc2f709d384d0bc6e5ed360c42823b82c13f51a71043f02b06d4cd8613 0.3s done
+#22 exporting config sha256:29a63a402c8ca21e6445d654803ca4f473a9269e244099bbf1c8720fd920c2e1 0.2s done
+#22 exporting attestation manifest sha256:edb89b61fbf7138ac8ff5e64c62322e76187b01e65f877dbac668b9872278b05 0.7s done
+#22 exporting manifest list sha256:bd97d8e70d562ab7ec092817a0351a8ada400774a27818a98106aff4f5dda82c
+#22 ...
+
+#21 [incidents] exporting to image
+#21 exporting attestation manifest sha256:1a6b58cee91df6ee1cc36ff036f82a44485eafa97b9f911c6bc4e2f097753191 0.7s done
+#21 exporting manifest list sha256:461e53b9a339b8b15d3a95ef4861bc5b0c14e6aa66567cac2d1f5443b455d7dd
+#21 exporting manifest list sha256:461e53b9a339b8b15d3a95ef4861bc5b0c14e6aa66567cac2d1f5443b455d7dd 0.3s done
+#21 naming to docker.io/library/eece435l-incidents:local
+#21 naming to docker.io/library/eece435l-incidents:local done
+#21 unpacking to docker.io/library/eece435l-incidents:local
+#21 ...
+
+#23 [database] exporting to image
+#23 exporting layers 5.0s done
+#23 exporting manifest sha256:8e1389ae4db0be195c6d160140ad088f84319ff624d05482fb6b1f90142aae3b 0.3s done
+#23 exporting config sha256:5b6f9799f96ef4b1082dbb06b1f525516462918d0b7b22317a7140a820365586 0.4s done
+#23 exporting attestation manifest sha256:d689634ca2fc6f109a66c2b1ffc67b897f27eaf7f5c2c8fc66940cb1d8a6da47 0.7s done
+#23 exporting manifest list sha256:9e5d4f825544874481e5d8b43b200d99c98ce497e4d109a72449aab5b437df9a done
+#23 naming to docker.io/library/eece435l-database:local 0.1s done
+#23 unpacking to docker.io/library/eece435l-database:local
+#23 ...
+
+#24 [playbooks] exporting to image
+#24 exporting layers 5.0s done
+#24 exporting manifest sha256:efeb3d217c20aea7c3c1b632dfe8d468b7b12c4d9bab59bb828e7cb08ff1c2f8 0.2s done
+#24 exporting config sha256:344f70f6552a22a7769b896ede0ac51b2a32d23c081789e0cfefaa3c11d88e6b 0.3s done
+#24 exporting attestation manifest sha256:0a8624eea2aa575ea99154c7b92c799362973a2c6c0e6b89c92afcd6f738adbe 0.7s done
+#24 exporting manifest list sha256:77eac5e8cccdccf8f617562f2f80e5e03fdb85731d096d4274bda3389bd676b7 0.3s done
+#24 naming to docker.io/library/eece435l-playbooks:local done
+#24 unpacking to docker.io/library/eece435l-playbooks:local
+#24 ...
+
+#25 [assets] exporting to image
+#25 exporting layers 5.0s done
+#25 exporting manifest sha256:5fabd9d7732261deb5bd77c122f380f613099f14500304f4cef8eb0d80556a91 0.4s done
+#25 exporting config sha256:d75049657afd9f5edd6f1f7c4d83a30309f5684de3d52e3d39a94875b47ab789 0.4s done
+#25 exporting attestation manifest sha256:d261064332a8c94dd099e19e4c976a3625ebff2297ba3bd307d417f20944594d 0.7s done
+#25 exporting manifest list sha256:2cdf1a1ea01f5ed95f7787741ec886e1633ed3403008a20d0ac03d584330ebe6 done
+#25 naming to docker.io/library/eece435l-assets:local 0.1s done
+#25 unpacking to docker.io/library/eece435l-assets:local
+#25 ...
+
+#26 [notifications] exporting to image
+#26 exporting layers 5.0s done
+#26 exporting manifest sha256:032137e158f14ba8e853883e02b1787088f854f52470ac66b699d3135678493c 0.2s done
+#26 exporting config sha256:5dc9f0f750ec55e3fc04e1d6023935663fa807a1f614dce25fe6ed724c06e73e 0.4s done
+#26 exporting attestation manifest sha256:d532aed84b711d7a3bda97d4d45561d253bd38294aab10ca3c44844462c49024 0.7s done
+#26 exporting manifest list sha256:10ab2ce3a2a4a8633a35dde0e39a8d48fc10b4a55bef6b29933e60e13743e0a2 0.3s done
+#26 naming to docker.io/library/eece435l-notifications:local done
+#26 unpacking to docker.io/library/eece435l-notifications:local
+#26 ...
+
+#27 [vulnerabilities] exporting to image
+#27 exporting layers 5.0s done
+#27 exporting manifest sha256:86c4651195c3301b0b04a7fdf8353a811af2c6d607963bff74e10255f1414ae2 0.2s done
+#27 exporting config sha256:c8b8c3606cb95d5fa254064ac2d376aeaa25d4a2677175bec6b0a041ca04f9e0 0.4s done
+#27 exporting attestation manifest sha256:b4ee90e07e35b7f77fb754f137528b645d1f5bc0229f6c4d4faa7e5d49838344 0.7s done
+#27 exporting manifest list sha256:3766e91986a9dd338b72ea8ad13437c9121e804571d003941a8b2dc4a502bd18 0.3s done
+#27 naming to docker.io/library/eece435l-vulnerabilities:local done
+#27 unpacking to docker.io/library/eece435l-vulnerabilities:local
+#27 ...
+
+#28 [reports] exporting to image
+#28 exporting layers 5.0s done
+#28 exporting manifest sha256:890e621fcfdb763e6209a851aac222419857216a2fd913775143218f01d0c8d4 0.3s done
+#28 exporting config sha256:39d66fe42ced35619b23c9e72d781062c499436e97e944c1767d4ac8a46824b6 0.4s done
+#28 exporting attestation manifest sha256:18a5cee6ea8073e7bae7e2f0b9b798f608e5d200ee38d4f7043fa3cf4a283647 0.7s done
+#28 exporting manifest list sha256:732c6a828817b2dcbbf30a83a771fac4fb438ab649c53a9118fd08ff7f0cf871 0.3s done
+#28 naming to docker.io/library/eece435l-reports:local done
+#28 unpacking to docker.io/library/eece435l-reports:local
+#28 ...
+
+#29 [users] exporting to image
+#29 exporting layers 5.1s done
+#29 exporting manifest sha256:48c5080caffdea91832e7885c98a65eff4e08371b16c291d645a38e2bf2ca5c6 0.3s done
+#29 exporting config sha256:e569fb8c642cea71f2b4e44d5df54ba5109f482c953c9d873f166b4892fe0978 0.4s done
+#29 exporting attestation manifest sha256:e28eb9c2a389e8e8c7b2a527d5cf494a3ec11d3bc576cd5b72904ada265a1072 0.7s done
+#29 exporting manifest list sha256:5d4e1b647c6312f04c843348086fc5adb32103c08f049a0d39bf1e778692524d 0.3s done
+#29 naming to docker.io/library/eece435l-users:local done
+#29 unpacking to docker.io/library/eece435l-users:local
+#29 ...
+
+#30 [threats] exporting to image
+#30 exporting layers 5.0s done
+#30 exporting manifest sha256:f87bb493153f3f09e137b342b759935b89438dbc3600d35252385f9763655e11 0.3s done
+#30 exporting config sha256:60a81b3c4208147ef549d9e8d7410d1fb0b8d55efb3718d63623ed8ed3647bfc 0.4s done
+#30 exporting attestation manifest sha256:517d3a6844fee65c6733b16bfa4ab3dbe95955218b31eb7408fca4add6b0b8bd 0.7s done
+#30 exporting manifest list sha256:cb51fb75e137df62457f6f7ffe61ff0bc1d4848e1347c6a6275b62550c1b096f 0.3s done
+#30 naming to docker.io/library/eece435l-threats:local done
+#30 unpacking to docker.io/library/eece435l-threats:local
+#30 ...
+
+#27 [vulnerabilities] exporting to image
+#27 unpacking to docker.io/library/eece435l-vulnerabilities:local 6.3s done
+#27 ...
+
+#22 [logs] exporting to image
+#22 exporting manifest list sha256:bd97d8e70d562ab7ec092817a0351a8ada400774a27818a98106aff4f5dda82c 0.3s done
+#22 naming to docker.io/library/eece435l-logs:local done
+#22 unpacking to docker.io/library/eece435l-logs:local 6.3s done
+#22 DONE 11.3s
+
+#21 [incidents] exporting to image
+#21 unpacking to docker.io/library/eece435l-incidents:local 6.2s done
+#21 DONE 11.3s
+
+#24 [playbooks] exporting to image
+#24 unpacking to docker.io/library/eece435l-playbooks:local 6.3s done
+#24 DONE 11.3s
+
+#28 [reports] exporting to image
+#28 unpacking to docker.io/library/eece435l-reports:local 6.3s done
+#28 DONE 11.4s
+
+#26 [notifications] exporting to image
+#26 unpacking to docker.io/library/eece435l-notifications:local 6.4s done
+#26 ...
+
+#25 [assets] exporting to image
+#25 unpacking to docker.io/library/eece435l-assets:local 6.2s done
+#25 DONE 11.5s
+
+#27 [vulnerabilities] exporting to image
+#27 DONE 11.5s
+
+#23 [database] exporting to image
+#23 unpacking to docker.io/library/eece435l-database:local 6.3s done
+#23 DONE 11.5s
+
+#30 [threats] exporting to image
+#30 unpacking to docker.io/library/eece435l-threats:local 6.4s done
+#30 DONE 11.5s
+
+#29 [users] exporting to image
+#29 unpacking to docker.io/library/eece435l-users:local 6.3s done
+#29 DONE 11.6s
+
+#26 [notifications] exporting to image
+#26 DONE 11.6s
+
+#31 [incidents] resolving provenance for metadata file
+#31 DONE 2.0s
+
+#32 [logs] resolving provenance for metadata file
+#32 DONE 1.9s
+
+#33 [playbooks] resolving provenance for metadata file
+#33 DONE 1.5s
+
+#34 [notifications] resolving provenance for metadata file
+#34 DONE 0.2s
+
+#35 [assets] resolving provenance for metadata file
+#35 DONE 0.9s
+
+#36 [reports] resolving provenance for metadata file
+#36 DONE 1.3s
+
+#37 [threats] resolving provenance for metadata file
+#37 DONE 0.4s
+
+#38 [vulnerabilities] resolving provenance for metadata file
+#38 DONE 1.8s
+
+#39 [database] resolving provenance for metadata file
+#39 DONE 1.1s
+
+#40 [users] resolving provenance for metadata file
+#40 DONE 0.7s
+ eece435l-notifications:local  Built
+ eece435l-incidents:local  Built
+ eece435l-database:local  Built
+ eece435l-logs:local  Built
+ eece435l-assets:local  Built
+ eece435l-users:local  Built
+ eece435l-reports:local  Built
+ eece435l-playbooks:local  Built
+ eece435l-vulnerabilities:local  Built
+ eece435l-threats:local  Built

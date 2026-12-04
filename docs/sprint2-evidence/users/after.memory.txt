@@ -1,0 +1,48 @@
+Filename: [workspace]/repo\app\services\users\routes.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   135   67.645 MiB   67.555 MiB           3   @bp.post("/login")
+   136                                         def login():
+   137                                             """
+   138                                             Author: Mohammad Kourani
+   139                                             Check a username (or email) and password, and return a login token.
+   140                                             Who can call it: anyone with an Active account.
+   141                                             Body: username or email, password
+   142                                             """
+   143   67.645 MiB    0.090 MiB           3       enforce_login_rate()
+   144   67.645 MiB    0.000 MiB           3       body = get_json_body(required=("password",), optional=("username", "email"))
+   145   67.645 MiB    0.000 MiB           3       identifier = body.get("username") or body.get("email")
+   146   67.645 MiB    0.000 MiB           3       if not identifier or not isinstance(identifier, str):
+   147                                                 raise ApiError("Provide a username or email", 400)
+   148   67.645 MiB    0.000 MiB           3       password = body["password"]
+   149   67.645 MiB    0.000 MiB           3       if not isinstance(password, str):
+   150                                                 raise ApiError("'password' must be text", 400)
+   151
+   152   67.645 MiB    0.000 MiB           9       user = User.query.filter(or_(
+   153   67.645 MiB    0.000 MiB           3           func.lower(User.username) == identifier.lower(),
+   154   67.645 MiB    0.000 MiB           3           func.lower(User.email) == identifier.lower(),
+   155   67.645 MiB    0.000 MiB           3       )).first()
+   156
+   157                                             # Same message whether the username or the password is wrong,
+   158                                             # so attackers cannot tell which usernames exist.
+   159   67.645 MiB    0.000 MiB           3       if user is None or not user.check_password(password):
+   160   67.645 MiB    0.000 MiB           6           log_event(user.user_id if user else None, "LOGIN_FAILED",
+   161   67.645 MiB    0.000 MiB           3                     f"Failed login attempt for '{identifier}'", "Warning", SERVICE)
+   162   67.645 MiB    0.000 MiB           3           raise ApiError("Invalid username or password", 401)
+   163
+   164                                             if user.account_status != "Active":
+   165                                                 log_event(user.user_id, "LOGIN_FAILED",
+   166                                                           f"Login blocked for '{user.username}': account is {user.account_status}",
+   167                                                           "Warning", SERVICE)
+   168                                                 raise ApiError(f"Account is {user.account_status}. Contact an administrator", 403)
+   169
+   170                                             user.last_login_date = utc_now()
+   171                                             db.session.commit()
+   172                                             log_event(user.user_id, "LOGIN_SUCCESS", f"'{user.username}' logged in", "Information", SERVICE)
+   173
+   174                                             return success("Login successful", {
+   175                                                 "token": create_token(user),
+   176                                                 "token_type": "Bearer",
+   177                                                 "user": user.to_dict(),
+   178                                             })

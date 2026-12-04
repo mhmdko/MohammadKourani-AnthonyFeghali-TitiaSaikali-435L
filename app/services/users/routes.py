@@ -27,6 +27,8 @@ from app.extensions import db
 from app.services.logs.service import log_event
 from app.services.users.models import ACCOUNT_STATUSES, User
 
+from app.services.users.rate_limit import enforce_login_rate
+
 bp = Blueprint("users", __name__, url_prefix="/users")
 
 SERVICE = "Users"
@@ -138,6 +140,7 @@ def login():
     Who can call it: anyone with an Active account.
     Body: username or email, password
     """
+    enforce_login_rate()
     body = get_json_body(required=("password",), optional=("username", "email"))
     identifier = body.get("username") or body.get("email")
     if not identifier or not isinstance(identifier, str):

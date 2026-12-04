@@ -1,0 +1,26 @@
+$ docker network inspect eece435l-sprint2-demo_backend --format "{{range .Containers}}{{println .Name}}{{end}}"
+eece435l-sprint2-demo-reports-1
+eece435l-sprint2-demo-vulnerabilities-1
+eece435l-sprint2-demo-playbooks-1
+eece435l-sprint2-demo-threats-1
+eece435l-sprint2-demo-logs-1
+eece435l-sprint2-demo-assets-1
+eece435l-sprint2-demo-notifications-1
+eece435l-sprint2-demo-incidents-1
+eece435l-sprint2-demo-users-1
+
+$ docker volume inspect eece435l-sprint2-demo_data --format {{.Name}}
+eece435l-sprint2-demo_data
+$ docker compose --project-name eece435l-sprint2-demo logs --no-color database
+database-1  | Existing database migrated.
+database-1  | Existing database migrated.
+database-1  | Existing database migrated.
+database-1  | Existing database migrated.
+database-1  | Existing database migrated.
+database-1  | Existing database migrated.
+database-1  | Existing database migrated.
+database-1  | Existing database migrated.
+database-1  | Existing database migrated.
+database-1  | Existing database migrated.
+$ docker compose --project-name eece435l-sprint2-demo exec -T logs python -c "import urllib.request; print(urllib.request.urlopen('http://users:8001/readyz', timeout=2).read().decode())"
+{"status":"success","message":"Database dependency is ready","data":{"service":"users"}}

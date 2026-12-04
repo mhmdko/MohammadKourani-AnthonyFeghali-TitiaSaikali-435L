@@ -1,0 +1,65 @@
+$ cd app/services/users
+$ make clean build package
+python -c "from pathlib import Path; from shutil import rmtree; p = Path('target'); rmtree(p) if p.is_dir() else None"
+pyb --no-venvs compile_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:13:13
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-users version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\users
+[INFO]  Going to execute task compile_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled models.py
+[INFO]  Compiled rate_limit.py
+[INFO]  Compiled routes.py
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-users
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\users
+        Environments:
+               Tasks: compile_service [44 ms]
+Build finished at 2026-12-04 13:13:14
+Build took 1 seconds (1079 ms)
+pyb --no-venvs package_service
+PyBuilder version 0.13.25
+Build started at 2026-12-04 13:13:15
+------------------------------------------------------------
+[WARN]  Python Virtual Environments are DISABLED!
+[WARN]  This will revert to INCORRECT PyBuilder v0.11 behaviors!
+[WARN]  Coverage results may be unreliable!
+[INFO]  Building eece435l-users version 2.0.0
+[INFO]  Executing build in [workspace]/repo\app\services\users
+[INFO]  Going to execute task package_service
+[INFO]  Compiled __init__.py
+[INFO]  Compiled build.py
+[INFO]  Compiled models.py
+[INFO]  Compiled rate_limit.py
+[INFO]  Compiled routes.py
+[INFO]  Packaged [workspace]/repo\app\services\users\target\eece435l-users-2.0.0.zip
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: eece435l-users
+             Version: 2.0.0
+      Base directory: [workspace]/repo\app\services\users
+        Environments:
+               Tasks: compile_service [39 ms] package_service [31 ms]
+Build finished at 2026-12-04 13:13:16
+Build took 1 seconds (1312 ms)
+
+$ inspect target/eece435l-users-2.0.0.zip
+app/services/users/__init__.py
+app/services/users/models.py
+app/services/users/rate_limit.py
+app/services/users/routes.py
+README.md
+Makefile
+Dockerfile

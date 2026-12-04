@@ -1,0 +1,20 @@
+{
+  "service": "logs",
+  "python": "3.12.1",
+  "sqlite": "3.43.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "method": "GET",
+  "path": "/logs/search?severity=Critical",
+  "expected": 200,
+  "requests_per_batch": 20,
+  "median_ms": 11.0704,
+  "sample_ms": [
+    14.2369,
+    13.6556,
+    10.766,
+    10.392,
+    11.0704
+  ],
+  "sql_per_request": 2.0,
+  "cpu_total_seconds": 0.398989
+}

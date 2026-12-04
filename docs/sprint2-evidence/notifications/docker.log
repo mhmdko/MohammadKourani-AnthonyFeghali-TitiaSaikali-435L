@@ -1,0 +1,23 @@
+$ docker image inspect eece435l-notifications:local --format {{.Id}}
+sha256:10ab2ce3a2a4a8633a35dde0e39a8d48fc10b4a55bef6b29933e60e13743e0a2
+$ docker compose --project-name eece435l-sprint2-demo port notifications 8003
+127.0.0.1:5103
+$ docker compose --project-name eece435l-sprint2-demo stop notifications
+ Container eece435l-sprint2-demo-notifications-1  Stopping
+ Container eece435l-sprint2-demo-notifications-1  Stopped
+$ docker compose --project-name eece435l-sprint2-demo ps -a --format "{{.Service}} {{.State}} {{.Status}}" notifications
+notifications exited Exited (0) 1 second ago
+$ docker compose --project-name eece435l-sprint2-demo start notifications
+ Container eece435l-sprint2-demo-database-1  Starting
+ Container eece435l-sprint2-demo-database-1  Started
+ Container eece435l-sprint2-demo-database-1  Waiting
+ Container eece435l-sprint2-demo-database-1  Exited
+ Container eece435l-sprint2-demo-notifications-1  Starting
+ Container eece435l-sprint2-demo-notifications-1  Started
+$ docker compose --project-name eece435l-sprint2-demo ps --format "{{.Service}} {{.State}} {{.Status}}" notifications
+notifications running Up 1 second (health: starting)
+GET http://127.0.0.1:5103/readyz -> 200
+{"status": "success", "message": "Database dependency is ready", "data": {"service": "notifications"}}
+$ docker compose --project-name eece435l-sprint2-demo logs --no-color --tail 2 notifications
+notifications-1  | 127.0.0.1 - - [04/Dec/2026:11:17:08 +0000] "GET /readyz HTTP/1.1" 200 97 "-" "Python-urllib/3.12"
+notifications-1  | 172.25.0.1 - - [04/Dec/2026:11:17:08 +0000] "GET /readyz HTTP/1.1" 200 97 "-" "Python-urllib/3.14"

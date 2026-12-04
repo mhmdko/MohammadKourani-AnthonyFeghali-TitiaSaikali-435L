@@ -1,0 +1,40 @@
+Filename: [workspace]/repo\app\services\logs\routes.py
+
+Line #    Mem usage    Increment  Occurrences   Line Contents
+=============================================================
+   110   67.070 MiB   67.070 MiB           3   @bp.get("/search")
+   111                                         @roles_required(ADMIN, AUDITOR, ANALYST)
+   112                                         def search_logs():
+   113                                             """
+   114                                             Author: Mohammad Kourani
+   115                                             Search audit records. Filters can be combined; all must match.
+   116                                             Who can call it: Security Administrator, Auditor, Security Analyst.
+   117                                             Query parameters:
+   118                                                 user_id   exact user id                     e.g. ?user_id=1
+   119                                                 date      day in YYYY-MM-DD                 e.g. ?date=2026-10-01
+   120                                                 action    part of the action code           e.g. ?action=login
+   121                                                 severity  Information/Warning/Error/Critical
+   122                                                 service   related service name              e.g. ?service=Users
+   123                                             """
+   124   67.070 MiB    0.000 MiB          18       filters = {name: request.args.get(name, "").strip() for name in SEARCH_FILTERS}
+   125   67.070 MiB    0.000 MiB           3       if not any(filters.values()):
+   126                                                 raise ApiError(f"Provide at least one search filter: {', '.join(SEARCH_FILTERS)}", 400)
+   127
+   128   67.070 MiB    0.000 MiB           3       query = Log.query
+   129   67.070 MiB    0.000 MiB           3       if filters["user_id"]:
+   130                                                 query = query.filter(Log.user_id == require_int(filters["user_id"], "user_id"))
+   131   67.070 MiB    0.000 MiB           3       if filters["date"]:
+   132                                                 day = require_date(filters["date"], "date")
+   133                                                 query = query.filter(func.date(Log.timestamp) == day.isoformat())
+   134   67.070 MiB    0.000 MiB           3       if filters["action"]:
+   135                                                 query = query.filter(Log.action.ilike(f"%{filters['action']}%"))
+   136   67.070 MiB    0.000 MiB           3       if filters["severity"]:
+   137   67.070 MiB    0.000 MiB           3           query = query.filter(Log.severity == require_choice(filters["severity"], "severity", LOG_SEVERITIES))
+   138   67.070 MiB    0.000 MiB           3       if filters["service"]:
+   139                                                 query = query.filter(func.lower(Log.related_service) == filters["service"].lower())
+   140
+   141   67.070 MiB    0.000 MiB           3       log_records = query.order_by(Log.timestamp.desc(), Log.log_id.desc()).all()
+   142   67.070 MiB    0.000 MiB          18       used_filters = {name: value for name, value in filters.items() if value}
+   143   67.070 MiB    0.000 MiB           9       return success(f"{len(log_records)} log(s) match the search", {
+   144   67.070 MiB    0.000 MiB           6           "filters": used_filters, **_log_list(log_records),
+   145                                             })

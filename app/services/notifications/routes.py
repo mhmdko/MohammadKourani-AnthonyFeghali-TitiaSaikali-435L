@@ -211,3 +211,24 @@ def delete_notification(notification_id):
 
     log_event(actor.user_id, "NOTIFICATION_DELETED", f"'{actor.username}' deleted {summary}", "Information", SERVICE)
     return success(f"Notification {notification_id} deleted successfully")
+
+
+@bp.get("/v2/inbox/<int:user_id>")
+@roles_required(*ALL_ROLES)
+def inbox_v2(user_id):
+    """Version 2 consumer contract with unread filtering and bounded results."""
+    _check_owner(g.current_user, user_id)
+    if db.session.get(User, user_id) is None:
+        raise ApiError(f"User with id {user_id} not found", 404)
+    limit = require_int(request.args.get("limit", "25"), "limit")
+    if not 1 <= limit <= 100:
+        raise ApiError("'limit' must be from 1 to 100", 400)
+    unread_only = require_choice(request.args.get("unread_only", "false"), "unread_only", ("true", "false"))
+    query = Notification.query.filter_by(user_id=user_id)
+    if unread_only == "true":
+        query = query.filter_by(status="Unread")
+    rows = query.order_by(Notification.creation_date.desc(), Notification.notification_id.desc()).limit(limit + 1).all()
+    return success("Inbox retrieved", {
+        "api_version": 2, "user_id": user_id, "has_more": len(rows) > limit,
+        "items": [row.to_dict() for row in rows[:limit]],
+    })

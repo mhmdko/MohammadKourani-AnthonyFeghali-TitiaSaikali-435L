@@ -1,0 +1,6 @@
+-r requirements.txt
+PyBuilder>=0.13,<0.14
+pytest>=8,<10
+pytest-cov>=6,<8
+line-profiler>=4,<6
+memory-profiler==0.61.0

@@ -1,5 +1,10 @@
 # Secrets: never commit the real .env (only .env.example)
 .env
+.secrets/
+.pytest_cache/
+.coverage
+.coverage.*
+**/target/
 
 # Local database files (rebuilt with: python init_db.py)
 instance/

@@ -1,0 +1,36 @@
+         60941 function calls (60021 primitive calls) in 0.671 seconds
+
+   Ordered by: cumulative time
+   List reduced from 744 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       20    0.000    0.000    0.673    0.034 profile_service.py:108(request_once)
+       20    0.001    0.000    0.672    0.034 testing.py:204(open)
+       20    0.000    0.000    0.652    0.033 test.py:1062(open)
+       20    0.001    0.000    0.650    0.033 test.py:984(run_wsgi_app)
+       20    0.001    0.000    0.638    0.032 test.py:1230(run_wsgi_app)
+       20    0.001    0.000    0.635    0.032 app.py:1529(__call__)
+       20    0.000    0.000    0.634    0.032 app.py:1479(wsgi_app)
+       20    0.001    0.000    0.611    0.031 app.py:904(full_dispatch_request)
+       20    0.000    0.000    0.598    0.030 app.py:879(dispatch_request)
+       20    0.002    0.000    0.596    0.030 routes.py:135(login)
+  380/100    0.003    0.000    0.409    0.004 state_changes.py:93(_go)
+       40    0.001    0.000    0.400    0.010 scoping.py:559(commit)
+       40    0.000    0.000    0.398    0.010 session.py:1999(commit)
+    60/40    0.000    0.000    0.398    0.010 <string>:1(commit)
+    60/40    0.004    0.000    0.397    0.010 session.py:1309(commit)
+       40    0.000    0.000    0.285    0.007 base.py:2641(commit)
+       40    0.001    0.000    0.285    0.007 base.py:2758(_do_commit)
+       40    0.000    0.000    0.284    0.007 base.py:2733(_connection_commit_impl)
+       40    0.001    0.000    0.283    0.007 base.py:1172(_commit_impl)
+       40    0.000    0.000    0.281    0.007 default.py:726(do_commit)
+       40    0.281    0.007    0.281    0.007 {method 'commit' of 'sqlite3.Connection' objects}
+       20    0.000    0.000    0.264    0.013 service.py:23(log_event)
+       20    0.002    0.000    0.245    0.012 rate_limit.py:11(enforce_login_rate)
+       80    0.001    0.000    0.168    0.002 base.py:1420(execute)
+       80    0.001    0.000    0.167    0.002 elements.py:517(_execute_on_connection)
+       80    0.004    0.000    0.167    0.002 base.py:1636(_execute_clauseelement)
+       80    0.002    0.000    0.141    0.002 base.py:1836(_execute_context)
+       60    0.000    0.000    0.134    0.002 session.py:2313(execute)
+       60    0.002    0.000    0.133    0.002 session.py:2141(_execute_internal)
+       80    0.005    0.000    0.130    0.002 base.py:1895(_exec_single_context)

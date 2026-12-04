@@ -1,0 +1,5 @@
+[run]
+omit = */build.py
+
+[report]
+show_missing = True

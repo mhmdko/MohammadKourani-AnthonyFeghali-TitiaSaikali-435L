@@ -10,7 +10,9 @@ turns it into a clean JSON error response.
 Author: Mohammad Kourani
 """
 from flask import jsonify
-from sqlalchemy.exc import IntegrityError
+import sqlite3
+
+from sqlalchemy.exc import IntegrityError, OperationalError
 from werkzeug.exceptions import HTTPException
 
 from app.extensions import db
@@ -19,10 +21,11 @@ from app.extensions import db
 class ApiError(Exception):
     """An expected error with a message that is safe to show the client."""
 
-    def __init__(self, message, status_code=400):
+    def __init__(self, message, status_code=400, headers=None):
         super().__init__(message)
         self.message = message
         self.status_code = status_code
+        self.headers = headers or {}
 
 
 def success(message, data=None, status_code=200):
@@ -40,7 +43,9 @@ def register_error_handlers(app):
     @app.errorhandler(ApiError)
     def handle_api_error(api_error):
         db.session.rollback()
-        return error(api_error.message, api_error.status_code)
+        response, status = error(api_error.message, api_error.status_code)
+        response.headers.update(api_error.headers)
+        return response, status
 
     @app.errorhandler(IntegrityError)
     def handle_integrity_error(integrity_error):
@@ -59,6 +64,20 @@ def register_error_handlers(app):
     @app.errorhandler(HTTPException)
     def handle_http_exception(http_exception):
         return error(http_exception.description, http_exception.code)
+
+    @app.errorhandler(OperationalError)
+    def handle_database_error(database_error):
+        code = getattr(database_error.orig, "sqlite_errorcode", None)
+        if code is not None and code & 0xff in (
+            sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED, sqlite3.SQLITE_CANTOPEN,
+            sqlite3.SQLITE_IOERR, sqlite3.SQLITE_READONLY,
+        ):
+            db.session.rollback()
+            app.logger.warning("SQLite temporarily unavailable (code %s)", code)
+            response, status = error("Database temporarily unavailable. Retry later.", 503)
+            response.headers["Retry-After"] = "2"
+            return response, status
+        return handle_unexpected_error(database_error)
 
     @app.errorhandler(Exception)
     def handle_unexpected_error(unexpected_error):

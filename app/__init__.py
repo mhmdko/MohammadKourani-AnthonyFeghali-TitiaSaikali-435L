@@ -9,10 +9,12 @@ Author: Mohammad Kourani
 """
 import importlib
 import pkgutil
+import os
 
 from flask import Flask
 
 from app.common.errors import register_error_handlers, success
+from app.common.readiness import readiness
 from app.config import Config
 from app.extensions import db
 
@@ -26,7 +28,16 @@ def create_app(config_class=Config):
     db.init_app(app)
     register_error_handlers(app)
 
+    active = os.getenv("ACTIVE_SERVICE")
+    if active:
+        from app.common.readiness import TABLES
+        if active not in TABLES:
+            raise ValueError("Unknown ACTIVE_SERVICE")
     registered_services = _register_service_blueprints(app)
+
+    @app.get("/readyz")
+    def readiness_check():
+        return readiness(active)
 
     @app.get("/")
     def health_check():
@@ -55,7 +66,8 @@ def _register_service_blueprints(app):
                 continue  # service folder exists but has no routes yet
             raise
         blueprint = getattr(routes_module, "bp", None)
-        if blueprint is not None:
+        if blueprint is not None and (not os.getenv("ACTIVE_SERVICE")
+                                          or module_info.name in {"users", os.environ["ACTIVE_SERVICE"]}):
             app.register_blueprint(blueprint)
             service_names.append(module_info.name)
     return sorted(service_names)

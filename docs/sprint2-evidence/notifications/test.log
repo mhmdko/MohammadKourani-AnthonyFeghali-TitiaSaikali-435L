@@ -1,0 +1,33 @@
+$ cd app/services/notifications
+$ make test PYTEST_ARGS="--cov-config=../../../.coveragerc --cov=app.services.notifications --cov-report=term-missing --cov-report=json:[workspace]/evidence/notifications-coverage.json --tb=short -vv"
+python -m pytest ../../../tests/test_notifications.py --rootdir=../../.. --cov-config=../../../.coveragerc --cov=app.services.notifications --cov-report=term-missing --cov-report=json:[workspace]/evidence/notifications-coverage.json --tb=short -vv
+============================= test session starts =============================
+platform win32 -- Python 3.12.1, pytest-9.2.0, pluggy-1.7.0 -- [workspace]/venv312\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: [workspace]/repo
+plugins: cov-7.1.0
+collecting ... collected 9 items
+
+..\..\..\tests\test_notifications.py::test_valid_seeded_request PASSED   [ 11%]
+..\..\..\tests\test_notifications.py::test_invalid_request PASSED        [ 22%]
+..\..\..\tests\test_notifications.py::test_unauthenticated_request PASSED [ 33%]
+..\..\..\tests\test_notifications.py::test_employee_forbidden PASSED     [ 44%]
+..\..\..\tests\test_notifications.py::test_missing_resource PASSED       [ 55%]
+..\..\..\tests\test_notifications.py::test_fault_response_is_sanitized[unexpected-500-Internal server error] PASSED [ 66%]
+..\..\..\tests\test_notifications.py::test_fault_response_is_sanitized[readonly-503-Database temporarily unavailable. Retry later.] PASSED [ 77%]
+..\..\..\tests\test_notifications.py::test_service_boundary PASSED       [ 88%]
+..\..\..\tests\test_notifications.py::test_notification_versions_and_read_filter PASSED [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.1-final-0 _______________
+
+Name          Stmts   Miss  Cover   Missing
+-------------------------------------------
+__init__.py       0      0   100%
+models.py        18      0   100%
+routes.py       108     43    60%   47, 72-83, 100, 125-126, 140-149, 167-191, 206-213, 222
+service.py       12      6    50%   26-39
+-------------------------------------------
+TOTAL           138     49    64%
+Coverage JSON written to file [workspace]/evidence/notifications-coverage.json
+============================== 9 passed in 7.00s ==============================

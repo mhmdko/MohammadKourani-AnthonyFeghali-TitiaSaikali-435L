@@ -1,0 +1,20 @@
+{
+  "service": "notifications",
+  "python": "3.12.1",
+  "sqlite": "3.43.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "method": "GET",
+  "path": "/notifications/user/1",
+  "expected": 200,
+  "requests_per_batch": 20,
+  "median_ms": 5.2325,
+  "sample_ms": [
+    5.2325,
+    5.5332,
+    7.0556,
+    4.899,
+    4.8806
+  ],
+  "sql_per_request": 2.0,
+  "cpu_total_seconds": 0.250166
+}

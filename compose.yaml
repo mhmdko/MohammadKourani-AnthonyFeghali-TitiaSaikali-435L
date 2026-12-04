@@ -1,0 +1,89 @@
+name: eece435l
+x-service: &service
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    DATABASE_PATH: /srv/data/security.db
+  depends_on:
+    database:
+      condition: service_completed_successfully
+  volumes:
+    - data:/srv/data
+  networks: [backend]
+services:
+  database:
+    image: eece435l-database:local
+    build:
+      context: .
+      dockerfile: app/services/users/Dockerfile
+    command: ["python", "/srv/project/app/database_setup.py"]
+    volumes:
+      - data:/srv/data
+    networks: [backend]
+  users:
+    <<: *service
+    image: eece435l-users:local
+    build:
+      context: .
+      dockerfile: app/services/users/Dockerfile
+    ports: ["127.0.0.1:5101:8001"]
+  logs:
+    <<: *service
+    image: eece435l-logs:local
+    build:
+      context: .
+      dockerfile: app/services/logs/Dockerfile
+    ports: ["127.0.0.1:5102:8002"]
+  notifications:
+    <<: *service
+    image: eece435l-notifications:local
+    build:
+      context: .
+      dockerfile: app/services/notifications/Dockerfile
+    ports: ["127.0.0.1:5103:8003"]
+  assets:
+    <<: *service
+    image: eece435l-assets:local
+    build:
+      context: .
+      dockerfile: app/services/assets/Dockerfile
+    ports: ["127.0.0.1:5104:8004"]
+  threats:
+    <<: *service
+    image: eece435l-threats:local
+    build:
+      context: .
+      dockerfile: app/services/threats/Dockerfile
+    ports: ["127.0.0.1:5105:8005"]
+  vulnerabilities:
+    <<: *service
+    image: eece435l-vulnerabilities:local
+    build:
+      context: .
+      dockerfile: app/services/vulnerabilities/Dockerfile
+    ports: ["127.0.0.1:5106:8006"]
+  incidents:
+    <<: *service
+    image: eece435l-incidents:local
+    build:
+      context: .
+      dockerfile: app/services/incidents/Dockerfile
+    ports: ["127.0.0.1:5107:8007"]
+  reports:
+    <<: *service
+    image: eece435l-reports:local
+    build:
+      context: .
+      dockerfile: app/services/reports/Dockerfile
+    ports: ["127.0.0.1:5108:8008"]
+  playbooks:
+    <<: *service
+    image: eece435l-playbooks:local
+    build:
+      context: .
+      dockerfile: app/services/playbooks/Dockerfile
+    ports: ["127.0.0.1:5109:8009"]
+volumes:
+  data:
+networks:
+  backend:
